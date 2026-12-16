@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinNET Fibra — Internet fibra óptica rápida e estável</title>
+<meta name="description" content="Planos de internet fibra óptica de 300 Mega a 1 Giga, instalação rápida, Wi-Fi 6 e suporte 24h. Consulte a cobertura no seu CEP.">
+<style>
+:root{--bg:#070b1a;--card:#101736;--card2:#151e47;--txt:#eef2ff;--mut:#a7b2d8;--acc:#22d3ee;--acc2:#818cf8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(7,11,26,.9);backdrop-filter:blur(10px);border-bottom:1px solid #1e2a5a}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 0;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:900;letter-spacing:-.5px}
+.logo span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{color:var(--mut);font-weight:600}
+.nav nav a:hover{color:#fff}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#06121f;font-weight:800;border:0;border-radius:999px;padding:12px 24px;cursor:pointer;font-size:1rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.btn.small{padding:8px 16px;font-size:.9rem}
+.hero{padding:80px 0 60px;background:radial-gradient(900px 420px at 80% -10%,#1d2b6b 0,transparent 60%),radial-gradient(700px 380px at 5% 10%,#0b3a4a 0,transparent 55%)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;max-width:720px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:1.15rem;max-width:600px;margin:18px 0 28px}
+.badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.badge{background:var(--card);border:1px solid #24306b;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem}
+section{padding:64px 0}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:34px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.plan{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #263273;border-radius:var(--r);padding:28px;position:relative}
+.plan.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 18px 40px rgba(34,211,238,.15)}
+.tag{position:absolute;top:-13px;left:24px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#06121f;font-weight:900;font-size:.78rem;padding:4px 12px;border-radius:999px}
+.plan .mega{font-size:2.4rem;font-weight:900}
+.plan .mega small{font-size:1rem;color:var(--mut)}
+.price{font-size:1.9rem;font-weight:900;margin:10px 0 2px}
+.price small{font-size:.95rem;color:var(--mut);font-weight:600}
+.plan ul{list-style:none;margin:18px 0 24px;color:var(--mut)}
+.plan li{padding:5px 0 5px 26px;position:relative}
+.plan li::before{content:'✓';position:absolute;left:0;color:var(--ok);font-weight:900}
+.card{background:var(--card);border:1px solid #24306b;border-radius:var(--r);padding:28px}
+input,select,textarea{width:100%;background:#0a1030;border:1px solid #2a3778;border-radius:12px;color:var(--txt);padding:13px 15px;font-size:1rem;margin:6px 0 16px}
+label{font-weight:700;font-size:.93rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.msg{border-radius:12px;padding:14px 16px;margin-top:14px;display:none;font-weight:600}
+.msg.ok{display:block;background:rgba(52,211,153,.14);border:1px solid var(--ok)}
+.msg.warn{display:block;background:rgba(251,191,36,.12);border:1px solid var(--warn)}
+.msg.err{display:block;background:rgba(248,113,113,.12);border:1px solid var(--bad)}
+.feat{text-align:left}
+.feat .ico{font-size:2rem;margin-bottom:10px}
+.feat h3{margin-bottom:6px}
+.feat p{color:var(--mut)}
+/* area cliente */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:var(--card);border:1px solid #2a3778;color:var(--mut);border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer}
+.tab.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#06121f;border-color:transparent}
+.pane{display:none}.pane.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:20px}
+.kpi{background:var(--card2);border:1px solid #263273;border-radius:14px;padding:18px}
+.kpi b{font-size:1.55rem;display:block}
+.kpi span{color:var(--mut);font-size:.88rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 10px;border-bottom:1px solid #22306e;text-align:left}
+th{color:var(--mut);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.pill{border-radius:999px;padding:2px 11px;font-size:.8rem;font-weight:800}
+.pill.ok{background:rgba(52,211,153,.18);color:var(--ok)}
+.pill.warn{background:rgba(251,191,36,.16);color:var(--warn)}
+.pill.info{background:rgba(34,211,238,.16);color:var(--acc)}
+canvas#chart{width:100%;height:220px;background:#0a1030;border:1px solid #22306e;border-radius:14px}
+.gauge{font-size:3.2rem;font-weight:900;text-align:center}
+.gauge small{font-size:1.1rem;color:var(--mut)}
+.bar{height:14px;background:#0a1030;border-radius:999px;overflow:hidden;border:1px solid #22306e;margin:14px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .2s}
+/* faq */
+details{background:var(--card);border:1px solid #24306b;border-radius:14px;padding:18px 20px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--mut);margin-top:10px}
+footer{border-top:1px solid #1e2a5a;padding:44px 0;color:var(--mut)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;margin-bottom:30px}
+footer h4{color:#fff;margin-bottom:10px}
+footer li{list-style:none;padding:3px 0}
+/* modal + chat */
+.modal{position:fixed;inset:0;background:rgba(3,6,18,.78);display:none;align-items:center;justify-content:center;z-index:90;padding:18px}
+.modal.on{display:flex}
+.modal .box{background:var(--card);border:1px solid #2a3778;border-radius:20px;max-width:520px;width:100%;padding:30px;max-height:92vh;overflow:auto}
+.chatbtn{position:fixed;right:20px;bottom:20px;z-index:80;border-radius:999px;padding:14px 22px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.chat{position:fixed;right:20px;bottom:86px;width:min(360px,calc(100vw - 40px));background:var(--card);border:1px solid #2a3778;border-radius:18px;z-index:80;display:none;overflow:hidden}
+.chat.on{display:block}
+.chat .head{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#06121f;font-weight:900;padding:13px 16px}
+.chat .body{height:280px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px}
+.bub{max-width:85%;padding:9px 13px;border-radius:14px;font-size:.93rem}
+.bub.bot{background:var(--card2);align-self:flex-start}
+.bub.me{background:var(--acc);color:#06121f;align-self:flex-end;font-weight:600}
+.chat .foot{display:flex;gap:8px;padding:12px;border-top:1px solid #22306e}
+.chat .foot input{margin:0}
+.note{font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">Coin<span>NET</span> Fibra</div>
+  <nav>
+    <a href="#planos">Planos</a><a href="#cobertura">Cobertura</a><a href="#vantagens">Vantagens</a>
+    <a href="#cliente">Área do cliente</a><a href="#suporte">Suporte</a><a href="#faq">Dúvidas</a>
+  </nav>
+  <a class="btn small" href="#cobertura">Assinar agora</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Internet fibra de verdade, <em>sem travar</em> na hora do jogo, do filme e do trabalho.</h1>
+  <p>Planos de 300 Mega a 1 Giga com Wi-Fi 6, instalação rápida e suporte humano 24 horas. Sem fidelidade escondida e sem taxa surpresa.</p>
+  <a class="btn" href="#planos">Ver planos</a>
+  <a class="btn ghost" href="#cobertura" style="margin-left:10px">Consultar meu CEP</a>
+  <div class="badges">
+    <div class="badge">⚡ Fibra até sua casa</div><div class="badge">📶 Wi-Fi 6 incluso</div>
+    <div class="badge">🛠️ Instalação em até 48h</div><div class="badge">💬 Suporte 24h</div>
+    <div class="badge">🎮 Ping baixo pra games</div>
+  </div>
+</div></div>
+
+<section id="planos"><div class="wrap">
+  <h2>Planos para cada casa</h2>
+  <p class="sub">Preço fixo por 12 meses, roteador Wi-Fi 6 em comodato e instalação grátis nos planos a partir de 500 Mega.</p>
+  <div class="grid" id="plans"></div>
+  <p class="note" style="margin-top:18px">Valores promocionais para novos clientes, débito automático ou Pix. Consulte condições e disponibilidade no seu endereço.</p>
+</div></section>
+
+<section id="cobertura" style="background:#0a1030"><div class="wrap">
+  <h2>Tem cobertura na sua rua?</h2>
+  <p class="sub">Digite seu CEP e a gente confere na hora se a fibra já chegou aí.</p>
+  <div class="card" style="max-width:640px">
+    <label for="cep">Seu CEP</label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input id="cep" inputmode="numeric" placeholder="Ex.: 08597-040" maxlength="9" style="flex:1;min-width:180px;margin:0">
+      <button class="btn" onclick="checkCep()">Consultar</button>
+    </div>
+    <div class="msg" id="cepMsg"></div>
+  </div>
+</div></section>
+
+<section id="vantagens"><div class="wrap">
+  <h2>Por que a CoinNET?</h2>
+  <p class="sub">Estrutura própria de fibra óptica, monitoramento em tempo real e gente de verdade no suporte.</p>
+  <div class="grid">
+    <div class="card feat"><div class="ico">🚀</div><h3>Velocidade real</h3><p>Download e upload simétricos na fibra. O que você contrata é o que chega no cabo.</p></div>
+    <div class="card feat"><div class="ico">📶</div><h3>Wi-Fi 6 incluso</h3><p>Roteador moderno em comodato, com sinal forte pra casa toda e muitos aparelhos ao mesmo tempo.</p></div>
+    <div class="card feat"><div class="ico">🎮</div><h3>Feito pra jogar</h3><p>Rotas otimizadas e ping baixo nos principais servidores de games do Brasil.</p></div>
+    <div class="card feat"><div class="ico">🛡️</div><h3>Suporte 24h</h3><p>Chat, telefone e WhatsApp com técnicos de verdade, inclusive fim de semana e feriado.</p></div>
+    <div class="card feat"><div class="ico">💸</div><h3>Sem surpresa</h3><p>Sem fidelidade nos planos mensais, sem taxa escondida e fatura clara na área do cliente.</p></div>
+    <div class="card feat"><div class="ico">🔧</div><h3>Instalação rápida</h3><p>Agendamento em até 48 horas úteis nas áreas com cobertura, com técnico uniformizado.</p></div>
+  </div>
+</div></section>
+
+<section id="cliente" style="background:#0a1030"><div class="wrap">
+  <h2>Área do cliente</h2>
+  <p class="sub">Faturas, consumo, teste de velocidade e chamados em um só lugar. <b>Demo:</b> entre com qualquer e-mail e senha, ou clique em “Entrar na demo”.</p>
+
+  <div class="card" id="loginBox" style="max-width:480px">
+    <label>E-mail ou CPF</label><input id="loginUser" placeholder="voce@email.com">
+    <label>Senha</label><input id="loginPass" type="password" placeholder="••••••••">
+    <button class="btn" style="width:100%" onclick="login()">Entrar</button>
+    <button class="btn ghost" style="width:100%;margin-top:10px" onclick="login(true)">Entrar na demo</button>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+      <h3 id="hello">Olá!</h3>
+      <button class="btn ghost small" onclick="logout()">Sair</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Seu plano</span><b>700 Mega</b><span>Fibra + Wi-Fi 6</span></div>
+      <div class="kpi"><span>Status da conexão</span><b style="color:var(--ok)">● Online</b><span>Sinal -19 dBm (ótimo)</span></div>
+      <div class="kpi"><span>Próxima fatura</span><b>R$ 119,90</b><span>Vence dia 10</span></div>
+      <div class="kpi"><span>Consumo do mês</span><b>842 GB</b><span>Internet ilimitada</span></div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-p="faturas" onclick="tab(this)">Faturas</button>
+      <button class="tab" data-p="consumo" onclick="tab(this)">Consumo</button>
+      <button class="tab" data-p="velocidade" onclick="tab(this)">Teste de velocidade</button>
+      <button class="tab" data-p="chamados" onclick="tab(this)">Chamados</button>
+    </div>
+
+    <div class="pane on" id="p-faturas"><div class="card">
+      <table><tr><th>Mês</th><th>Valor</th><th>Vencimento</th><th>Status</th><th></th></tr>
+      <tr><td>Dezembro/2026</td><td>R$ 119,90</td><td>10/12</td><td><span class="pill warn">Em aberto</span></td><td><button class="btn small" onclick="pay()">Pagar com Pix</button></td></tr>
+      <tr><td>Novembro/2026</td><td>R$ 119,90</td><td>10/11</td><td><span class="pill ok">Paga</span></td><td><button class="btn ghost small" onclick="alert('2ª via enviada para seu e-mail (demo).')">2ª via</button></td></tr>
+      <tr><td>Outubro/2026</td><td>R$ 119,90</td><td>10/10</td><td><span class="pill ok">Paga</span></td><td><button class="btn ghost small" onclick="alert('2ª via enviada para seu e-mail (demo).')">2ª via</button></td></tr>
+      </table>
+      <div class="msg" id="payMsg"></div>
+    </div></div>
+
+    <div class="pane" id="p-consumo"><div class="card">
+      <h3 style="margin-bottom:14px">Consumo diário (GB) — últimos 14 dias</h3>
+      <canvas id="chart" width="1000" height="220"></canvas>
+      <p class="note" style="margin-top:12px">Plano ilimitado: sem franquia e sem redução de velocidade.</p>
+    </div></div>
+
+    <div class="pane" id="p-velocidade"><div class="card" style="text-align:center">
+      <div class="gauge"><span id="speedVal">0</span> <small>Mbps</small></div>
+      <div class="bar"><i id="speedBar"></i></div>
+      <p id="speedInfo" class="note">Teste simulado de download no seu plano de 700 Mega.</p>
+      <button class="btn" style="margin-top:16px" onclick="speedTest()">Iniciar teste</button>
+    </div></div>
+
+    <div class="pane" id="p-chamados"><div class="card">
+      <div class="row">
+        <div><label>Tipo de problema</label>
+          <select id="ticketType"><option>Sem internet</option><option>Internet lenta</option><option>Wi-Fi fraco em um cômodo</option><option>Troca de endereço</option><option>Outro</option></select></div>
+        <div><label>Melhor horário para visita</label>
+          <select id="ticketTime"><option>Manhã (8h–12h)</option><option>Tarde (13h–18h)</option><option>Noite (18h–21h)</option></select></div>
+      </div>
+      <label>Descreva o problema</label>
+      <textarea id="ticketText" rows="3" placeholder="Ex.: o Wi-Fi cai no quarto dos fundos..."></textarea>
+      <button class="btn" onclick="openTicket()">Abrir chamado</button>
+      <div class="msg" id="ticketMsg"></div>
+      <h3 style="margin:24px 0 10px">Meus chamados</h3>
+      <table><tr><th>Protocolo</th><th>Tipo</th><th>Status</th></tr><tbody id="ticketList"></tbody></table>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="suporte"><div class="wrap">
+  <h2>Suporte e contratação</h2>
+  <p class="sub">Fale com a gente ou peça a instalação. Retornamos em até 1 hora útil.</p>
+  <div class="grid">
+    <div class="card feat"><div class="ico">💬</div><h3>Chat ao vivo</h3><p>Botão no canto da tela, 24 horas, com técnico de verdade quando precisar.</p></div>
+    <div class="card feat"><div class="ico">📞</div><h3>0800 555 0100</h3><p>Ligação gratuita de qualquer telefone, todos os dias.</p></div>
+    <div class="card feat"><div class="ico">📍</div><h3>Loja física</h3><p>Av. Central, 1000 — Centro. Seg a sáb, 8h às 18h.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <h3 style="margin-bottom:16px">Quero contratar</h3>
+    <form onsubmit="return order(event)">
+      <div class="row">
+        <div><label>Nome completo</label><input id="oName" required placeholder="Seu nome"></div>
+        <div><label>WhatsApp</label><input id="oPhone" required placeholder="(11) 99999-9999"></div>
+      </div>
+      <div class="row">
+        <div><label>Plano desejado</label><select id="oPlan"></select></div>
+        <div><label>CEP</label><input id="oCep" required placeholder="00000-000" maxlength="9"></div>
+      </div>
+      <label>Endereço e número</label><input id="oAddr" required placeholder="Rua, número, bairro, cidade">
+      <button class="btn" type="submit">Solicitar instalação</button>
+      <div class="msg" id="orderMsg"></div>
+    </form>
+  </div>
+</div></section>
+
+<section id="faq" style="background:#0a1030"><div class="wrap">
+  <h2>Perguntas frequentes</h2><p class="sub">O essencial, sem letra miúda.</p>
+  <details><summary>Preciso pagar instalação?</summary><p>Nos planos a partir de 500 Mega a instalação é grátis. No plano de 300 Mega, a taxa é de R$ 99, parcelável na fatura.</p></details>
+  <details><summary>O roteador é meu?</summary><p>O roteador Wi-Fi 6 vai em comodato: você usa enquanto for cliente e devolve se cancelar, sem custo.</p></details>
+  <details><summary>Tem fidelidade?</summary><p>Nos planos mensais, não. Você pode cancelar quando quiser, sem multa, devolvendo o equipamento.</p></details>
+  <details><summary>A velocidade é garantida?</summary><p>Garantimos no mínimo 80% da velocidade contratada no cabo, conforme as regras da Anatel. No Wi-Fi, a velocidade varia com distância e obstáculos.</p></details>
+  <details><summary>Como pago minha fatura?</summary><p>Pix, boleto ou débito automático. Na área do cliente você baixa a 2ª via e paga com Pix em segundos.</p></details>
+  <details><summary>Em quanto tempo instalam?</summary><p>Em áreas com cobertura, agendamos em até 48 horas úteis após a confirmação do cadastro.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><div class="logo">Coin<span>NET</span> Fibra</div><p style="margin-top:10px">Internet fibra óptica regional, rápida e com suporte humano.</p></div>
+    <div><h4>Planos</h4><ul><li><a href="#planos">300 Mega</a></li><li><a href="#planos">500 Mega</a></li><li><a href="#planos">700 Mega</a></li><li><a href="#planos">1 Giga</a></li></ul></div>
+    <div><h4>Cliente</h4><ul><li><a href="#cliente">Área do cliente</a></li><li><a href="#cliente">2ª via de fatura</a></li><li><a href="#cliente">Teste de velocidade</a></li><li><a href="#suporte">Abrir chamado</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li>0800 555 0100</li><li>suporte@coinnetfibra.example</li><li>Av. Central, 1000 — Centro</li></ul></div>
+  </div>
+  <p class="note">CoinNET Fibra — site demonstrativo. Planos, preços e cobertura são exemplos para apresentação; confirme as condições reais antes de contratar. © 2026.</p>
+</div></footer>
+
+<div class="modal" id="modal"><div class="box">
+  <h3 id="mTitle">Contratar</h3>
+  <p id="mBody" style="color:var(--mut);margin:12px 0 20px"></p>
+  <button class="btn" onclick="closeModal()">Entendi</button>
+</div></div>
+
+<button class="btn chatbtn" onclick="toggleChat()">💬 Suporte</button>
+<div class="chat" id="chat">
+  <div class="head">Suporte CoinNET — online</div>
+  <div class="body" id="chatBody"></div>
+  <div class="foot"><input id="chatIn" placeholder="Digite sua dúvida..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn small" onclick="sendChat()">Enviar</button></div>
+</div>
+
+<script>
+const PLANS=[
+ {mega:'300',name:'Essencial',price:'89,90',hot:false,feats:['300 Mega download/upload','Wi-Fi 6 incluso','Ideal para 1–2 pessoas','Suporte 24h']},
+ {mega:'500',name:'Família',price:'109,90',hot:false,feats:['500 Mega download/upload','Wi-Fi 6 incluso','Instalação grátis','Streaming 4K em várias TVs','Suporte 24h']},
+ {mega:'700',name:'Gamer',price:'119,90',hot:true,feats:['700 Mega download/upload','Wi-Fi 6 incluso','Instalação grátis','Ping baixo pra games','Prioridade no suporte']},
+ {mega:'1 Giga',name:'Ultra',price:'149,90',hot:false,feats:['1 Giga download/upload','Wi-Fi 6E incluso','Instalação grátis','Home office pesado + games','Suporte prioritário 24h']}
+];
+document.getElementById('plans').innerHTML=PLANS.map(p=>`
+ <div class="plan ${p.hot?'hot':''}">${p.hot?'<div class="tag">MAIS VENDIDO</div>':''}
+  <div class="mega">${p.mega} <small>${p.mega.includes('Giga')?'':'Mega'} · ${p.name}</small></div>
+  <div class="price">R$ ${p.price}<small>/mês</small></div>
+  <ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
+  <button class="btn" style="width:100%" onclick="choosePlan('${p.mega} ${p.name} — R$ ${p.price}/mês')">Contratar ${p.mega}</button>
+ </div>`).join('');
+document.getElementById('oPlan').innerHTML=PLANS.map(p=>`<option>${p.mega} ${p.name} — R$ ${p.price}/mês</option>`).join('');
+
+function showMsg(id,txt,cls){const m=document.getElementById(id);m.textContent=txt;m.className='msg '+cls}
+function choosePlan(p){document.getElementById('oPlan').value=[...document.getElementById('oPlan').options].find(o=>o.text===p)?.text||p;
+ document.getElementById('suporte').scrollIntoView({behavior:'smooth'});
+ showMsg('orderMsg','Plano selecionado: '+p+'. Complete seus dados para solicitar a instalação.','ok')}
+function checkCep(){
+ const v=document.getElementById('cep').value.replace(/\D/g,'');
+ if(v.length!==8)return showMsg('cepMsg','Digite um CEP válido com 8 números.','err');
+ const pre=+v.slice(0,2);
+ if(pre>=1&&pre<=19)showMsg('cepMsg','🎉 Boa notícia! Já temos fibra no CEP '+v.replace(/(\d{5})(\d{3})/,'$1-$2')+'. Instalação em até 48h úteis — escolha um plano acima.','ok');
+ else if(pre<=39)showMsg('cepMsg','Estamos expandindo para o CEP '+v.replace(/(\d{5})(\d{3})/,'$1-$2')+' nos próximos meses. Deixe seu contato no formulário abaixo e avisamos quando chegar.','warn');
+ else showMsg('cepMsg','Ainda não atendemos o CEP '+v.replace(/(\d{5})(\d{3})/,'$1-$2')+'. Deixe seu contato abaixo para entrar na lista de espera.','warn');
+}
+function order(e){e.preventDefault();
+ const n=document.getElementById('oName').value.trim();
+ showMsg('orderMsg','✅ Pedido recebido, '+n.split(' ')[0]+'! Protocolo CN'+Math.floor(100000+Math.random()*900000)+'. Nossa equipe chama no seu WhatsApp em até 1 hora útil para confirmar endereço e agendar. (Demonstração — nenhum dado foi enviado.)','ok');
+ e.target.reset();return false}
+/* cliente */
+function login(demo){
+ const u=document.getElementById('loginUser').value.trim();
+ if(!demo&&(!u||!document.getElementById('loginPass').value))return showMsg('loginMsg','Preencha e-mail/CPF e senha, ou use a demo.','err');
+ document.getElementById('loginBox').style.display='none';
+ document.getElementById('dash').style.display='block';
+ document.getElementById('hello').textContent='Olá, '+(demo?'cliente demo':u.split('@')[0])+' 👋';
+ drawChart();renderTickets();
+}
+function logout(){document.getElementById('dash').style.display='none';document.getElementById('loginBox').style.display='block'}
+function tab(b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+ document.getElementById('p-'+b.dataset.p).classList.add('on');
+ if(b.dataset.p==='consumo')drawChart()}
+function pay(){showMsg('payMsg','Pix copia e cola (demo): 00020126COINNET-DEMO-11990 — pague no app do seu banco. A confirmação chega em segundos.','ok')}
+function drawChart(){
+ const c=document.getElementById('chart');if(!c)return;const x=c.getContext('2d');
+ const data=[42,55,61,38,70,88,95,52,64,73,59,81,90,66];const W=c.width,H=c.height,mx=110;
+ x.clearRect(0,0,W,H);const bw=W/data.length;
+ data.forEach((v,i)=>{const h=(v/mx)*(H-40);
+  const g=x.createLinearGradient(0,H-h,0,H);g.addColorStop(0,'#22d3ee');g.addColorStop(1,'#818cf8');
+  x.fillStyle=g;x.beginPath();x.roundRect(i*bw+8,H-h-24,bw-16,h,6);x.fill();
+  x.fillStyle='#a7b2d8';x.font='13px system-ui';x.textAlign='center';
+  x.fillText(v,i*bw+bw/2,H-h-30);x.fillText((i+1)+'/12',i*bw+bw/2,H-6)});
+}
+function speedTest(){
+ const val=document.getElementById('speedVal'),bar=document.getElementById('speedBar'),info=document.getElementById('speedInfo');
+ let t=0;info.textContent='Medindo download...';
+ const iv=setInterval(()=>{t+=0.08;const target=688;const cur=Math.min(target,Math.round(target*(1-Math.exp(-t*1.6))+(Math.random()*14-7)));
+  val.textContent=Math.max(0,cur);bar.style.width=Math.min(100,cur/7)+'%';
+  if(t>3.2){clearInterval(iv);val.textContent=688;bar.style.width='98%';
+   info.textContent='Download 688 Mbps · Upload 672 Mbps · Ping 6 ms — dentro do contratado (700 Mega). (Simulação)'}},80);
+}
+let tickets=JSON.parse(localStorage.getItem('coinnet_tickets')||'[{"id":"CN482910","type":"Wi-Fi fraco em um cômodo","status":"Resolvido"}]');
+function renderTickets(){document.getElementById('ticketList').innerHTML=tickets.map(t=>
+ `<tr><td>${t.id}</td><td>${t.type}</td><td><span class="pill ${t.status==='Resolvido'?'ok':'info'}">${t.status}</span></td></tr>`).join('')}
+function openTicket(){
+ const type=document.getElementById('ticketType').value;
+ const t={id:'CN'+Math.floor(100000+Math.random()*900000),type,status:'Aberto'};
+ tickets.unshift(t);localStorage.setItem('coinnet_tickets',JSON.stringify(tickets));renderTickets();
+ showMsg('ticketMsg','✅ Chamado '+t.id+' aberto ('+type+', '+document.getElementById('ticketTime').value+'). Você recebe atualizações por WhatsApp.','ok');
+}
+/* modal + chat */
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+let chatStarted=false;
+function toggleChat(){const c=document.getElementById('chat');c.classList.toggle('on');
+ if(c.classList.contains('on')&&!chatStarted){chatStarted=true;
+  bot('Olá! Sou a Nina, do suporte CoinNET. Posso ajudar com planos, cobertura, fatura ou internet lenta. O que você precisa?')}}
+function bub(txt,who){const b=document.createElement('div');b.className='bub '+who;b.textContent=txt;
+ const body=document.getElementById('chatBody');body.appendChild(b);body.scrollTop=body.scrollHeight}
+function bot(t){setTimeout(()=>bub(t,'bot'),450)}
+function sendChat(){const i=document.getElementById('chatIn');const v=i.value.trim();if(!v)return;
+ bub(v,'me');i.value='';const s=v.toLowerCase();
+ if(/plano|preç|preco|valor|mega|giga/.test(s))bot('Temos 300 Mega por R$ 89,90, 500 por R$ 109,90, 700 por R$ 119,90 e 1 Giga por R$ 149,90/mês, com Wi-Fi 6 incluso. Quer que eu indique o ideal pra sua casa?');
+ else if(/cobertura|cep|rua|bairro|cidade/.test(s))bot('Consulte seu CEP na seção Cobertura aqui do site — leva 5 segundos. Se tiver fibra, instalamos em até 48h úteis.');
+ else if(/fatura|boleto|pix|pagar|segunda via|2ª/.test(s))bot('Na Área do cliente você vê as faturas, baixa a 2ª via e paga com Pix. Vencimento padrão: dia 10.');
+ else if(/lenta|caindo|sem internet|caiu|não funciona|nao funciona/.test(s))bot('Sinto muito! Primeiro reinicie o roteador por 30 segundos. Se continuar, abra um chamado na Área do cliente que um técnico verifica sua fibra remotamente.');
+ else if(/instala|contrat|assinar/.test(s))bot('É só preencher o formulário "Quero contratar" aqui na página. Chamamos no WhatsApp em até 1 hora útil para agendar.');
+ else bot('Entendi! Um técnico humano assume daqui em instantes. Enquanto isso, posso ajudar com planos, cobertura, fatura ou internet lenta — é só pedir.');
+}
+</script>
+</body>
+</html>
