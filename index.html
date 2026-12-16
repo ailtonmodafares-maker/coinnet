@@ -133,9 +133,58 @@ section{padding:76px 0}h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.035e
 .mobile{padding:26px;border-radius:26px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);text-align:center}.mobile b{font-size:3rem;display:block}.mobile .price{font-size:1.5rem}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.strip div{padding:22px;border-radius:22px;text-align:center;background:linear-gradient(135deg,rgba(0,229,255,.14),rgba(255,46,166,.1));border:1px solid rgba(125,211,252,.3);font-weight:900}.strip span{display:block;font-size:2rem;margin-bottom:6px}
 @media(max-width:850px){.hero .wrap{grid-template-columns:1fr}.mega-card{transform:none}.nav nav{display:none}}
+
+/* CoinNET Azul/Verde — paleta provedor, layout original */
+:root{--bg:#ffffff;--card:#ffffff;--card2:#eef6fc;--txt:#12324f;--mut:#557086;--acc:#105EA3;--acc2:#8CC63F;--ok:#5d9b22;--r:22px}
+body{background:#fff;background-image:none;color:var(--txt)}
+header{background:#105EA3;border-bottom:5px solid #8CC63F;box-shadow:0 8px 24px rgba(16,94,163,.22)}
+.logo{color:#fff}.logo span{background:none;-webkit-text-fill-color:#8CC63F;color:#8CC63F}
+.nav nav a{color:#e8f4fc}.nav nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.btn{background:#8CC63F;color:#12324f;box-shadow:0 8px 20px rgba(140,198,63,.35)}
+.btn:hover{background:#7ab52f}.btn.ghost{background:#fff;color:#105EA3;border-color:#105EA3;box-shadow:none}
+.hero{background:linear-gradient(105deg,#0b4d88 0%,#105EA3 58%,#2b83c4 100%);color:#fff;padding:72px 0 86px}
+.hero:before{border-color:rgba(255,255,255,.22);box-shadow:none}.hero:after{border-color:rgba(140,198,63,.55)}
+.hero h1{color:#fff}.hero h1 em{background:none;-webkit-text-fill-color:#8CC63F;color:#8CC63F}
+.hero p{color:#e3f1fa}.eyebrow{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.45);color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.badge{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:none}
+.mega-card{background:#fff;color:#12324f;border:0;border-top:10px solid #8CC63F;backdrop-filter:none;box-shadow:0 28px 60px rgba(4,43,76,.35)}
+.mega-card .speed{background:none;-webkit-text-fill-color:#105EA3;color:#105EA3}
+.mega-card .unit{color:#5d9b22}.mega-card small{color:#557086}
+.app-chips span{background:#eef6fc;border-color:#cfe5f5;color:#105EA3}
+section{padding:70px 0}h2{color:#105EA3}.sub{color:#557086}
+#planos{background:linear-gradient(180deg,#f2f8fd,#fff)}
+.cat{background:#fff;border:2px solid #bcd9ee;color:#105EA3}.cat.on{background:#105EA3;color:#fff;box-shadow:0 8px 20px rgba(16,94,163,.25)}
+.plan,.card{background:#fff;border:1px solid #d6e7f3;backdrop-filter:none;box-shadow:0 14px 34px rgba(16,94,163,.10)}
+.plan:before{height:10px;background:#105EA3}.plan:nth-child(2):before{background:#8CC63F}.plan:nth-child(3):before{background:linear-gradient(90deg,#105EA3,#8CC63F)}.plan:nth-child(4):before{background:#0b4d88}
+.plan.hot{border:3px solid #8CC63F;box-shadow:0 20px 44px rgba(140,198,63,.25)}
+.tag{background:#8CC63F;color:#12324f}.plan .catname{color:#5d9b22}.plan .mega{color:#105EA3}.plan .mega small{color:#557086}
+.plan .apps{background:#f2f9e8;border-color:#b9dd8d;color:#315f10}.price{color:#12324f}.plan ul{color:#557086}.plan li::before{color:#5d9b22}
+#combos{background:#105EA3}#combos h2{color:#fff}#combos .sub{color:#dceefa}
+.combo{background:#fff;border:0;border-bottom:8px solid #8CC63F;color:#12324f;box-shadow:0 16px 34px rgba(4,43,76,.22)}
+.combo p{color:#557086}
+#movel{background:#f2f8fd!important}.mobile{background:#fff;border:1px solid #d6e7f3;box-shadow:0 12px 28px rgba(16,94,163,.09)}
+.mobile b{color:#105EA3}.mobile p{color:#557086}
+.strip div{background:#eef6fc;border:1px solid #cfe5f5;color:#105EA3}.strip div:nth-child(even){background:#f2f9e8;border-color:#cde8aa;color:#315f10}
+#cobertura,#cliente,#faq{background:#f2f8fd!important}
+input,select,textarea{background:#fff;border:2px solid #c6deef;color:#12324f}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(140,198,63,.35);border-color:#105EA3}
+.feat .ico{width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:#eef6fc}
+.card.feat:nth-child(even) .ico{background:#f2f9e8}.feat p{color:#557086}
+.tab{background:#fff;border-color:#c6deef;color:#105EA3}.tab.on{background:#105EA3;color:#fff}
+.kpi{background:#eef6fc;border-color:#d6e7f3}.kpi span{color:#557086}
+th,td{border-bottom-color:#d6e7f3}th{color:#557086}
+canvas#chart{background:#fff;border-color:#d6e7f3}.bar{background:#e8f2f9;border-color:#d6e7f3}.bar i{background:linear-gradient(90deg,#105EA3,#8CC63F)}
+details{background:#fff;border-color:#d6e7f3}details p{color:#557086}
+footer{background:#0b4d88;border-top:6px solid #8CC63F;color:#dceefa}footer h4{color:#fff}footer a{color:#cde8aa}footer .note{color:#bcd9ee}
+.modal .box{background:#fff;border-color:#d6e7f3}.chat{background:#fff;border-color:#c6deef}.chat .head{background:#105EA3;color:#fff}
+.bub.bot{background:#eef6fc}.bub.me{background:#8CC63F;color:#12324f}.chat .foot{border-top-color:#d6e7f3}
+.chatbtn{background:#8CC63F;color:#12324f}
+.note{color:#557086}
 </style>
 </head>
 <body>
+<div style="background:#8CC63F;color:#12324f;font-weight:900;text-align:center;padding:8px 16px">Instalação rápida · Suporte 24h · Consulte a cobertura no seu CEP</div>
 <header><div class="wrap nav">
   <div class="logo">Coin<span>NET</span> Fibra</div>
   <nav>
@@ -380,9 +429,9 @@ function drawChart(){
  const data=[42,55,61,38,70,88,95,52,64,73,59,81,90,66];const W=c.width,H=c.height,mx=110;
  x.clearRect(0,0,W,H);const bw=W/data.length;
  data.forEach((v,i)=>{const h=(v/mx)*(H-40);
-  const g=x.createLinearGradient(0,H-h,0,H);g.addColorStop(0,'#22d3ee');g.addColorStop(1,'#818cf8');
+  const g=x.createLinearGradient(0,H-h,0,H);g.addColorStop(0,'#8CC63F');g.addColorStop(1,'#105EA3');
   x.fillStyle=g;x.beginPath();x.roundRect(i*bw+8,H-h-24,bw-16,h,6);x.fill();
-  x.fillStyle='#a7b2d8';x.font='13px system-ui';x.textAlign='center';
+  x.fillStyle='#557086';x.font='13px system-ui';x.textAlign='center';
   x.fillText(v,i*bw+bw/2,H-h-30);x.fillText((i+1)+'/12',i*bw+bw/2,H-6)});
 }
 function speedTest(){
