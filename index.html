@@ -100,37 +100,78 @@ footer li{list-style:none;padding:3px 0}
 .chat .foot{display:flex;gap:8px;padding:12px;border-top:1px solid #22306e}
 .chat .foot input{margin:0}
 .note{font-size:.85rem;color:var(--mut)}
+
+/* CoinNET Neo */
+body{background:#030612;background-image:radial-gradient(1000px 500px at 85% -5%,rgba(0,229,255,.18),transparent 60%),radial-gradient(800px 500px at 0 35%,rgba(124,58,237,.16),transparent 60%)}
+header{background:rgba(3,6,18,.82);border-bottom:1px solid rgba(0,229,255,.25);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.logo{font-size:1.7rem;text-transform:uppercase}.logo span{background:linear-gradient(90deg,#00e5ff,#7c3aed,#ff2ea6);-webkit-background-clip:text;background-clip:text}
+.btn{background:linear-gradient(90deg,#00e5ff,#2563eb 55%,#7c3aed);color:white;box-shadow:0 0 24px rgba(0,229,255,.35);text-transform:uppercase;letter-spacing:.04em}
+.btn.ghost{color:#7dd3fc;border-color:#00e5ff;background:rgba(0,229,255,.06)}
+.hero{position:relative;overflow:hidden;padding:96px 0 78px;background:linear-gradient(115deg,rgba(0,229,255,.14),transparent 42%),radial-gradient(760px 460px at 82% 20%,rgba(255,46,166,.22),transparent 62%),radial-gradient(700px 420px at 55% 110%,rgba(124,58,237,.35),transparent 65%)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(0,229,255,.35);border-radius:50%;width:620px;height:620px;right:-160px;top:-190px;box-shadow:0 0 80px rgba(0,229,255,.18),inset 0 0 80px rgba(124,58,237,.2);animation:spin 28s linear infinite}
+.hero:after{width:430px;height:430px;right:-60px;top:-90px;border-style:dashed;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
+.eyebrow{display:inline-block;padding:7px 14px;border:1px solid rgba(0,229,255,.5);border-radius:999px;color:#7dd3fc;font-weight:900;letter-spacing:.14em;font-size:.78rem;background:rgba(0,229,255,.07)}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.4rem);text-transform:uppercase;letter-spacing:-.045em;margin-top:18px}
+.hero h1 em{background:linear-gradient(90deg,#00e5ff,#a78bfa,#ff2ea6);-webkit-background-clip:text;background-clip:text}
+.mega-card{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(125,211,252,.55);border-radius:34px;padding:34px;backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 45px rgba(0,229,255,.18);transform:rotate(1.5deg)}
+.mega-card .speed{font-size:clamp(4.8rem,9vw,7.5rem);line-height:.9;font-weight:1000;letter-spacing:-.06em;background:linear-gradient(90deg,#fff,#00e5ff,#ff2ea6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mega-card .unit{font-size:1.5rem;font-weight:1000;letter-spacing:.28em}
+.mega-card .plus{font-size:1.15rem;font-weight:800;margin:18px 0}.mega-card .from{font-size:2.5rem;font-weight:1000}.mega-card small{color:var(--mut)}
+.app-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.app-chips span{padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);font-weight:800;font-size:.85rem}
+.badge{background:rgba(255,255,255,.06);border-color:rgba(0,229,255,.28);backdrop-filter:blur(10px)}
+section{padding:76px 0}h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.035em;text-transform:uppercase}
+.catbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px}.cat{cursor:pointer;border:1px solid rgba(0,229,255,.4);background:rgba(255,255,255,.05);color:var(--mut);padding:11px 20px;border-radius:999px;font-weight:1000;text-transform:uppercase}.cat.on{background:linear-gradient(90deg,#00e5ff,#7c3aed);color:white;box-shadow:0 0 24px rgba(0,229,255,.3)}
+.plan,.card{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border-color:rgba(125,211,252,.28);border-radius:26px;backdrop-filter:blur(12px)}
+.plan{overflow:hidden}.plan:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#00e5ff,#7c3aed,#ff2ea6)}
+.plan .catname{color:#7dd3fc;font-weight:1000;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.plan .mega{font-size:3.5rem;letter-spacing:-.05em}.plan .apps{margin:14px 0;padding:13px;border-radius:16px;background:rgba(0,229,255,.08);border:1px dashed rgba(0,229,255,.35);font-weight:800}
+.combo-grid,.mobile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.combo{padding:26px;border-radius:26px;background:linear-gradient(150deg,rgba(0,229,255,.16),rgba(124,58,237,.12));border:1px solid rgba(125,211,252,.35)}
+.combo .icon{font-size:2.6rem}.combo p,.mobile p{color:var(--mut)}
+.mobile{padding:26px;border-radius:26px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);text-align:center}.mobile b{font-size:3rem;display:block}.mobile .price{font-size:1.5rem}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.strip div{padding:22px;border-radius:22px;text-align:center;background:linear-gradient(135deg,rgba(0,229,255,.14),rgba(255,46,166,.1));border:1px solid rgba(125,211,252,.3);font-weight:900}.strip span{display:block;font-size:2rem;margin-bottom:6px}
+@media(max-width:850px){.hero .wrap{grid-template-columns:1fr}.mega-card{transform:none}.nav nav{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <div class="logo">Coin<span>NET</span> Fibra</div>
   <nav>
-    <a href="#planos">Planos</a><a href="#cobertura">Cobertura</a><a href="#vantagens">Vantagens</a>
+    <a href="#planos">Planos</a><a href="#combos">Combos</a><a href="#movel">Móvel</a><a href="#cobertura">Cobertura</a><a href="#vantagens">Vantagens</a>
     <a href="#cliente">Área do cliente</a><a href="#suporte">Suporte</a><a href="#faq">Dúvidas</a>
   </nav>
   <a class="btn small" href="#cobertura">Assinar agora</a>
 </div></header>
 
-<div class="hero"><div class="wrap">
-  <h1>Internet fibra de verdade, <em>sem travar</em> na hora do jogo, do filme e do trabalho.</h1>
-  <p>Planos de 300 Mega a 1 Giga com Wi-Fi 6, instalação rápida e suporte humano 24 horas. Sem fidelidade escondida e sem taxa surpresa.</p>
-  <a class="btn" href="#planos">Ver planos</a>
-  <a class="btn ghost" href="#cobertura" style="margin-left:10px">Consultar meu CEP</a>
-  <div class="badges">
-    <div class="badge">⚡ Fibra até sua casa</div><div class="badge">📶 Wi-Fi 6 incluso</div>
-    <div class="badge">🛠️ Instalação em até 48h</div><div class="badge">💬 Suporte 24h</div>
-    <div class="badge">🎮 Ping baixo pra games</div>
-  </div>
-</div></div>
-
+<div class="hero"><div class="wrap"><div>
+<span class="eyebrow">FIBRA NEO · ULTRAVELOCIDADE</span>
+<h1>Internet ilimitada para <em>toda a casa</em> viver no futuro.</h1>
+<p>Filmes, jogos, trabalho e estudos ao mesmo tempo — com fibra óptica, Wi‑Fi inteligente e entretenimento em combo.</p>
+<a class="btn" href="#planos">Escolher meu plano</a> <a class="btn ghost" href="#cobertura">Consultar cobertura</a>
+<div class="badges"><div class="badge">⚡ Instalação rápida</div><div class="badge">📶 Wi‑Fi 6</div><div class="badge">🎬 Apps em combo</div><div class="badge">💬 Suporte 24h</div></div>
+</div><aside class="mega-card"><div class="catname" style="color:#7dd3fc;font-weight:1000;letter-spacing:.18em">PLANO DESTAQUE</div><div class="speed">700</div><div class="unit">MEGA FIBRA</div><div class="plus">+ pacote de entretenimento à sua escolha</div><div class="app-chips"><span>🎬 Filmes</span><span>🎵 Música</span><span>🎮 Games</span><span>📚 Estudos</span></div><small>a partir de</small><div class="from">R$ 119,90<small>/mês</small></div><button class="btn" style="width:100%;margin-top:16px" onclick="choosePlan('700 Gamer — R$ 119,90/mês')">Quero esse</button></aside></div></div>
 <section id="planos"><div class="wrap">
-  <h2>Planos para cada casa</h2>
+  <h2>Escolha sua velocidade</h2>
   <p class="sub">Preço fixo por 12 meses, roteador Wi-Fi 6 em comodato e instalação grátis nos planos a partir de 500 Mega.</p>
-  <div class="grid" id="plans"></div>
+  <div class="catbar"><button class="cat on" onclick="filterPlans('todos',this)">Todos</button><button class="cat" onclick="filterPlans('Essencial',this)">Essencial</button><button class="cat" onclick="filterPlans('Avançado',this)">Avançado</button><button class="cat" onclick="filterPlans('Premium',this)">Premium</button></div><div class="grid" id="plans"></div>
   <p class="note" style="margin-top:18px">Valores promocionais para novos clientes, débito automático ou Pix. Consulte condições e disponibilidade no seu endereço.</p>
 </div></section>
 
+<section id="combos"><div class="wrap"><h2>Combos que combinam com você</h2><p class="sub">Monte a experiência da casa com categorias de apps genéricas, sem depender de uma marca só.</p><div class="combo-grid">
+<div class="combo"><div class="icon">🎬</div><h3>Cine em Casa</h3><p>Filmes, séries e canais para maratonar em alta definição.</p></div>
+<div class="combo"><div class="icon">🎵</div><h3>Som Livre</h3><p>Música, podcasts e playlists para todos os momentos.</p></div>
+<div class="combo"><div class="icon">🎮</div><h3>Modo Gamer</h3><p>Baixa latência, rotas otimizadas e downloads velozes.</p></div>
+<div class="combo"><div class="icon">🧠</div><h3>Aprenda+</h3><p>Cursos, livros digitais e conteúdo infantil educativo.</p></div>
+<div class="combo"><div class="icon">❤️</div><h3>Saúde Digital</h3><p>Bem-estar, treinos e orientação online para a família.</p></div>
+<div class="combo"><div class="icon">🛡️</div><h3>Casa Segura</h3><p>Proteção digital, controle parental e suporte prioritário.</p></div></div></div></section>
+<section id="movel" style="background:#070d24"><div class="wrap"><h2>CoinNET Móvel</h2><p class="sub">Leve a conexão no bolso. Planos demonstrativos para adicionar ao combo residencial.</p><div class="mobile-grid">
+<div class="mobile"><span>📱</span><b>5 GB</b><p>Ligações e mensagens para o dia a dia</p><div class="price">R$ 27,90<small>/mês</small></div></div>
+<div class="mobile"><span>📱</span><b>12 GB</b><p>Redes sociais e vídeos com folga</p><div class="price">R$ 44,90<small>/mês</small></div></div>
+<div class="mobile"><span>📱</span><b>25 GB</b><p>Para quem vive conectado fora de casa</p><div class="price">R$ 64,90<small>/mês</small></div></div>
+<div class="mobile"><span>📱</span><b>50 GB</b><p>Potência máxima para trabalho e lazer</p><div class="price">R$ 89,90<small>/mês</small></div></div></div></div></section>
+<section><div class="wrap"><div class="strip"><div><span>📶</span>Wi‑Fi inteligente</div><div><span>📹</span>Câmera conectada</div><div><span>📺</span>TV & streaming</div><div><span>☎️</span>Fixo digital</div><div><span>📱</span>Móvel no combo</div></div></div></section>
 <section id="cobertura" style="background:#0a1030"><div class="wrap">
   <h2>Tem cobertura na sua rua?</h2>
   <p class="sub">Digite seu CEP e a gente confere na hora se a fibra já chegou aí.</p>
@@ -287,18 +328,20 @@ footer li{list-style:none;padding:3px 0}
 
 <script>
 const PLANS=[
- {mega:'300',name:'Essencial',price:'89,90',hot:false,feats:['300 Mega download/upload','Wi-Fi 6 incluso','Ideal para 1–2 pessoas','Suporte 24h']},
- {mega:'500',name:'Família',price:'109,90',hot:false,feats:['500 Mega download/upload','Wi-Fi 6 incluso','Instalação grátis','Streaming 4K em várias TVs','Suporte 24h']},
- {mega:'700',name:'Gamer',price:'119,90',hot:true,feats:['700 Mega download/upload','Wi-Fi 6 incluso','Instalação grátis','Ping baixo pra games','Prioridade no suporte']},
- {mega:'1 Giga',name:'Ultra',price:'149,90',hot:false,feats:['1 Giga download/upload','Wi-Fi 6E incluso','Instalação grátis','Home office pesado + games','Suporte prioritário 24h']}
+ {cat:'Essencial',apps:'1 categoria de app incluída',mega:'300',name:'Essencial',price:'89,90',hot:false,feats:['300 Mega download/upload','Wi-Fi 6 incluso','Ideal para 1–2 pessoas','Suporte 24h']},
+ {cat:'Avançado',apps:'2 categorias de apps incluídas',mega:'500',name:'Família',price:'109,90',hot:false,feats:['500 Mega download/upload','Wi-Fi 6 incluso','Instalação grátis','Streaming 4K em várias TVs','Suporte 24h']},
+ {cat:'Premium',apps:'3 categorias de apps incluídas',mega:'700',name:'Gamer',price:'119,90',hot:true,feats:['700 Mega download/upload','Wi-Fi 6 incluso','Instalação grátis','Ping baixo pra games','Prioridade no suporte']},
+ {cat:'Premium',apps:'Pacote completo de apps',mega:'1 Giga',name:'Ultra',price:'149,90',hot:false,feats:['1 Giga download/upload','Wi-Fi 6E incluso','Instalação grátis','Home office pesado + games','Suporte prioritário 24h']}
 ];
-document.getElementById('plans').innerHTML=PLANS.map(p=>`
- <div class="plan ${p.hot?'hot':''}">${p.hot?'<div class="tag">MAIS VENDIDO</div>':''}
+function renderPlans(cat='todos'){document.getElementById('plans').innerHTML=PLANS.filter(p=>cat==='todos'||p.cat===cat).map(p=>`
+ <div class="plan ${p.hot?'hot':''}">${p.hot?'<div class="tag">MAIS VENDIDO</div>':''}<div class="catname">${p.cat}</div>
   <div class="mega">${p.mega} <small>${p.mega.includes('Giga')?'':'Mega'} · ${p.name}</small></div>
-  <div class="price">R$ ${p.price}<small>/mês</small></div>
+  <div class="apps">✦ ${p.apps}</div><div class="price">R$ ${p.price}<small>/mês</small></div>
   <ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
   <button class="btn" style="width:100%" onclick="choosePlan('${p.mega} ${p.name} — R$ ${p.price}/mês')">Contratar ${p.mega}</button>
- </div>`).join('');
+ </div>`).join('')}
+function filterPlans(cat,btn){document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderPlans(cat)}
+renderPlans();
 document.getElementById('oPlan').innerHTML=PLANS.map(p=>`<option>${p.mega} ${p.name} — R$ ${p.price}/mês</option>`).join('');
 
 function showMsg(id,txt,cls){const m=document.getElementById(id);m.textContent=txt;m.className='msg '+cls}
