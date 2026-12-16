@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristal Vidraçaria — Box, Espelhos, Sacadas e Vidros Sob Medida</title>
+<meta name="description" content="Cristal Vidraçaria: box de banheiro, fechamento de sacada, espelhos, portas, janelas, fachadas e guarda-corpos em vidro temperado sob medida. Peça orçamento pelo WhatsApp.">
+<meta property="og:title" content="Cristal Vidraçaria">
+<meta property="og:description" content="Vidros sob medida com instalação profissional. Orçamento rápido pelo WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 90 35 50 95 10 35Z' fill='%230ea5b7'/%3E%3Cpath d='M50 5 65 35 50 95 35 35Z' fill='%23a5f3fc'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0b2530; --ink2:#33545f; --muted:#6b8791;
+  --teal:#0ea5b7; --teal-d:#07798a; --cyan:#a5f3fc; --ice:#eaf7f9; --ice2:#f4fbfc;
+  --amber:#f5a623; --green:#22b573; --wa:#25d366;
+  --line:#dcebee; --card:#fff; --radius:18px;
+  --shadow:0 18px 45px rgba(8,60,75,.14); --shadow-sm:0 6px 20px rgba(8,60,75,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--ice2);line-height:1.55}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:78px 0}
+.kicker{display:inline-block;background:var(--ice);color:var(--teal-d);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:1.12rem;margin-bottom:8px}
+.lead{color:var(--ink2);font-size:1.08rem;max-width:640px}
+.center{text-align:center}.center .lead{margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:14px 26px;font-size:1rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(37,211,102,.35)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;box-shadow:0 10px 24px rgba(14,165,183,.35)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-outline{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.logo small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.22em;text-transform:uppercase}
+.logo .gem{width:42px;height:42px}
+.menu{display:flex;gap:26px;font-weight:600;color:var(--ink2)}
+.menu a:hover{color:var(--teal-d)}
+.nav .btn{padding:11px 20px;font-size:.95rem}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#06232e 0%,#0a3d4d 55%,#07798a 100%);color:#fff;padding:84px 0 96px}
+.hero::before,.hero::after{content:"";position:absolute;border:1.5px solid rgba(165,243,252,.25);border-radius:26px;transform:rotate(18deg)}
+.hero::before{width:420px;height:560px;right:-90px;top:-160px;background:linear-gradient(160deg,rgba(165,243,252,.16),rgba(165,243,252,.02))}
+.hero::after{width:260px;height:360px;right:210px;bottom:-210px;background:linear-gradient(160deg,rgba(165,243,252,.10),transparent)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero .kicker{background:rgba(165,243,252,.16);color:var(--cyan)}
+.hero p{color:#cfe9ee;font-size:1.12rem;margin:18px 0 28px;max-width:540px}
+.hero h1 span{color:var(--cyan)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.badges span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:600}
+.hero-art{position:relative;z-index:2}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(165,243,252,.35);border-radius:24px;padding:14px;box-shadow:var(--shadow)}
+.hero-card svg{border-radius:16px;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-52px;position:relative;z-index:3}
+.stat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:22px;text-align:center}
+.stat b{font-size:1.7rem;color:var(--teal-d);display:block}
+.stat span{color:var(--muted);font-size:.9rem;font-weight:600}
+/* Serviços */
+.grid{display:grid;gap:22px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card .icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(140deg,var(--ice),#d3f0f4);display:grid;place-items:center;font-size:1.65rem;margin-bottom:16px}
+.card p{color:var(--ink2);font-size:.97rem}
+.card .price{margin-top:14px;font-weight:800;color:var(--teal-d)}
+.card .price small{color:var(--muted);font-weight:600}
+.card .go{display:inline-block;margin-top:10px;font-weight:700;color:var(--teal);font-size:.93rem}
+/* Galeria */
+#galeria{background:#fff;border-block:1px solid var(--line)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:28px 0 30px}
+.filters button{border:1.5px solid var(--line);background:#fff;color:var(--ink2);font-weight:700;padding:9px 20px;border-radius:999px;cursor:pointer;font-size:.93rem}
+.filters button.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.work svg{width:100%;height:auto;transition:transform .35s}
+.work:hover svg{transform:scale(1.05)}
+.work figcaption{position:absolute;inset:auto 0 0 0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(4,32,42,.82));color:#fff}
+.work figcaption b{display:block}
+.work figcaption span{font-size:.85rem;color:var(--cyan)}
+.work.hide{display:none}
+/* Orçamento */
+.quote-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start;margin-top:36px}
+form.card{padding:30px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:.98rem;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);border-color:var(--teal)}
+.hint{font-size:.82rem;color:var(--muted);margin-top:4px}
+.result{background:linear-gradient(150deg,#07303e,#07798a);color:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);position:sticky;top:96px}
+.result h3{color:var(--cyan)}
+.result .total{font-size:2rem;font-weight:800;margin:10px 0 2px}
+.result .range{color:#cfe9ee;font-size:.95rem}
+.result ul{list-style:none;margin:18px 0;border-top:1px solid rgba(255,255,255,.2);padding-top:16px}
+.result li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:.95rem;color:#e6f5f7}
+.result .btn{width:100%;justify-content:center;margin-top:8px}
+.result .note{font-size:.8rem;color:#b9dde4;margin-top:12px;text-align:center}
+.protocol{display:none;margin-top:14px;background:rgba(255,255,255,.12);border:1px dashed rgba(165,243,252,.6);border-radius:12px;padding:12px;text-align:center;font-weight:700}
+/* Processo / diferenciais */
+.steps{counter-reset:step}
+.step{position:relative;padding-top:34px}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:-18px;left:22px;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+#diferenciais{background:linear-gradient(140deg,#06232e,#0a4356);color:#fff}
+#diferenciais .lead{color:#cfe9ee}
+#diferenciais .card{background:rgba(255,255,255,.06);border-color:rgba(165,243,252,.25);color:#fff}
+#diferenciais .card p{color:#cfe9ee}
+#diferenciais .card .icon{background:rgba(165,243,252,.15)}
+/* Depoimentos / FAQ */
+.stars{color:var(--amber);letter-spacing:2px;margin-bottom:10px}
+.who{display:flex;align-items:center;gap:12px;margin-top:16px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--cyan));color:#fff;font-weight:800;display:grid;place-items:center}
+.who small{color:var(--muted);display:block}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--ink2);margin-top:10px}
+/* Contato / footer */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+footer{background:#05202a;color:#b9dde4;padding:56px 0 30px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer h4{color:#fff;margin-bottom:14px}
+footer li{list-style:none;margin-bottom:9px}
+footer a:hover{color:var(--cyan)}
+.legal{border-top:1px solid rgba(255,255,255,.14);margin-top:38px;padding-top:20px;font-size:.85rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 28px rgba(37,211,102,.45);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+/* Lightbox */
+.lightbox{display:none;position:fixed;inset:0;z-index:80;background:rgba(3,24,32,.9);place-items:center;padding:22px}
+.lightbox.open{display:grid}
+.lightbox figure{max-width:820px;width:100%;background:#fff;border-radius:20px;overflow:hidden}
+.lightbox figcaption{padding:18px 22px}
+.lightbox .close{position:absolute;top:18px;right:22px;background:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+@media(max-width:960px){
+  .hero-grid,.quote-grid{grid-template-columns:1fr}
+  .grid-3,.grid-4,.gallery,.contact-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .result{position:static}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:18px 22px;border-bottom:1px solid var(--line);gap:14px}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+@media(max-width:580px){
+  section{padding:56px 0}
+  .grid-3,.grid-4,.gallery,.contact-grid,.frow{grid-template-columns:1fr}
+  .hero{padding:56px 0 84px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Cristal Vidraçaria">
+      <svg class="gem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 90 35 50 95 10 35Z" fill="#0ea5b7"/><path d="M50 5 66 35 50 95 34 35Z" fill="#a5f3fc"/><path d="M10 35h80" stroke="#07798a" stroke-width="3"/></svg>
+      <span>Cristal<small>Vidraçaria</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#orcamento">Orçamento</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-wa" href="#orcamento">💬 Orçamento grátis</a>
+    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Vidros sob medida · Instalação profissional</span>
+        <h1>Seu ambiente mais <span>claro, moderno</span> e valorizado</h1>
+        <p>Box de banheiro, fechamento de sacada, espelhos, portas e fachadas em vidro temperado de alta qualidade — medição, fabricação e instalação com garantia.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="#orcamento">💬 Pedir orçamento no WhatsApp</a>
+          <a class="btn btn-ghost" href="#galeria">Ver trabalhos</a>
+        </div>
+        <div class="badges">
+          <span>✓ Medição grátis</span><span>✓ Vidro temperado certificado</span>
+          <span>✓ Instalação em até 7 dias</span><span>✓ Garantia de 1 ano</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-card" role="img" aria-label="Ilustração de sacada envidraçada moderna">
+          <svg viewBox="0 0 560 400">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#e0f7fa"/></linearGradient>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#a5f3fc" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity=".4"/></linearGradient>
+            </defs>
+            <rect width="560" height="400" fill="url(#sky)"/>
+            <circle cx="470" cy="70" r="34" fill="#fde68a"/>
+            <rect x="30" y="190" width="70" height="150" fill="#94b8c4"/><rect x="115" y="150" width="60" height="190" fill="#7ba7b5"/>
+            <rect x="400" y="170" width="64" height="170" fill="#94b8c4"/><rect x="478" y="215" width="54" height="125" fill="#7ba7b5"/>
+            <g fill="#eaf7f9" opacity=".85">
+              <rect x="42" y="205" width="14" height="18"/><rect x="66" y="205" width="14" height="18"/><rect x="42" y="238" width="14" height="18"/><rect x="66" y="238" width="14" height="18"/>
+              <rect x="128" y="168" width="13" height="17"/><rect x="150" y="168" width="13" height="17"/><rect x="128" y="200" width="13" height="17"/><rect x="150" y="200" width="13" height="17"/>
+              <rect x="413" y="188" width="13" height="17"/><rect x="436" y="188" width="13" height="17"/><rect x="413" y="220" width="13" height="17"/><rect x="436" y="220" width="13" height="17"/>
+            </g>
+            <rect y="338" width="560" height="62" fill="#5b7d89"/>
+            <g stroke="#0b3b49" stroke-width="7">
+              <rect x="70" y="70" width="420" height="272" fill="url(#glass)"/>
+              <line x1="175" y1="70" x2="175" y2="342"/><line x1="280" y1="70" x2="280" y2="342"/><line x1="385" y1="70" x2="385" y2="342"/>
+            </g>
+            <path d="M110 330 L250 90 L300 90 L165 330Z" fill="#fff" opacity=".28"/>
+            <path d="M330 330 L445 120 L472 120 L362 330Z" fill="#fff" opacity=".2"/>
+            <rect x="52" y="52" width="456" height="18" rx="6" fill="#0b3b49"/>
+            <rect x="52" y="340" width="456" height="14" rx="6" fill="#0b3b49"/>
+            <g><rect x="238" y="292" width="84" height="46" rx="8" fill="#0ea5b7"/><path d="M280 292c0-26-14-34-28-40 4 16 12 30 28 40Zm0 0c2-28 16-38 32-42-3 18-13 33-32 42Z" fill="#22b573"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>+1.800</b><span>obras instaladas</span></div>
+      <div class="stat"><b>12 anos</b><span>de experiência</span></div>
+      <div class="stat"><b>4,9 ★</b><span>avaliação dos clientes</span></div>
+      <div class="stat"><b>7 dias</b><span>prazo médio de instalação</span></div>
+    </div>
+  </div>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Nossos serviços</span>
+        <h2>Tudo em vidro, sob medida para você</h2>
+        <p class="lead">Trabalhamos com vidro temperado, laminado e espelhos de primeira linha, ferragens em inox e alumínio e acabamento impecável.</p>
+      </div>
+      <div class="grid grid-4" style="margin-top:40px" id="services"></div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Galeria</span>
+        <h2>Trabalhos recentes</h2>
+        <p class="lead">Clique em uma imagem para ampliar. Ilustrações demonstrativas dos tipos de projeto que executamos.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="active" data-f="todos">Todos</button>
+        <button data-f="banheiro">Banheiros</button>
+        <button data-f="sacada">Sacadas</button>
+        <button data-f="espelhos">Espelhos</button>
+        <button data-f="comercial">Comercial</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- ORÇAMENTO -->
+  <section id="orcamento">
+    <div class="wrap">
+      <span class="kicker">Orçamento online</span>
+      <h2>Calcule e peça pelo WhatsApp</h2>
+      <p class="lead">Preencha as medidas aproximadas e veja uma estimativa na hora. Ao enviar, abrimos o WhatsApp com tudo pronto — sem compromisso.</p>
+
+      <div class="quote-grid">
+        <form class="card" id="quoteForm" novalidate>
+          <div class="frow">
+            <div class="field">
+              <label for="qService">Serviço *</label>
+              <select id="qService" required></select>
+            </div>
+            <div class="field">
+              <label for="qQty">Quantidade</label>
+              <input type="number" id="qQty" min="1" max="50" value="1">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="qWidth">Largura (m) *</label>
+              <input type="number" id="qWidth" min="0.2" max="30" step="0.01" value="1.20" required>
+            </div>
+            <div class="field">
+              <label for="qHeight">Altura (m) *</label>
+              <input type="number" id="qHeight" min="0.2" max="10" step="0.01" value="1.90" required>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="qGlass">Tipo de vidro</label>
+              <select id="qGlass">
+                <option value="1">Temperado incolor 8mm</option>
+                <option value="1.18">Temperado fumê/verde 8mm (+18%)</option>
+                <option value="1.35">Temperado 10mm (+35%)</option>
+                <option value="1.55">Laminado de segurança (+55%)</option>
+                <option value="1.25">Espelho lapidado (+25%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qFinish">Ferragens / acabamento</label>
+              <select id="qFinish">
+                <option value="0">Padrão (incluso)</option>
+                <option value="180">Inox escovado (+R$ 180)</option>
+                <option value="240">Preto fosco (+R$ 240)</option>
+                <option value="320">Dourado (+R$ 320)</option>
+              </select>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="qInstall">Instalação</label>
+              <select id="qInstall">
+                <option value="1">Com instalação (inclusa na estimativa)</option>
+                <option value="0.85">Somente o vidro (−15%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qCity">Cidade / bairro</label>
+              <input type="text" id="qCity" placeholder="Ex.: Centro">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="qName">Seu nome *</label>
+              <input type="text" id="qName" placeholder="Como podemos te chamar?" required>
+            </div>
+            <div class="field">
+              <label for="qPhone">Seu WhatsApp</label>
+              <input type="tel" id="qPhone" placeholder="(00) 90000-0000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="qNotes">Observações</label>
+            <textarea id="qNotes" rows="3" placeholder="Ex.: banheiro do suíte, já tem nicho, prefiro porta de correr..."></textarea>
+            <p class="hint">As medidas são aproximadas — a medição final no local é gratuita e sem compromisso.</p>
+          </div>
+        </form>
+
+        <aside class="result" aria-live="polite">
+          <h3>Sua estimativa</h3>
+          <div class="total" id="rTotal">R$ 0</div>
+          <div class="range" id="rRange"></div>
+          <ul id="rLines"></ul>
+          <button class="btn btn-wa" id="sendWa" type="button">💬 Enviar pedido no WhatsApp</button>
+          <button class="btn btn-ghost" id="copyQuote" type="button" style="margin-top:10px">📋 Copiar resumo</button>
+          <div class="protocol" id="protocol"></div>
+          <p class="note">Valor estimado e demonstrativo. O orçamento final é confirmado após a medição gratuita no local. Pagamento facilitado: Pix, cartão em até 6x.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Como funciona</span>
+        <h2>Do orçamento à instalação, sem dor de cabeça</h2>
+      </div>
+      <div class="grid grid-4 steps" style="margin-top:52px">
+        <div class="card step"><h3>Você pede o orçamento</h3><p>Pelo WhatsApp ou pelo calculador acima, com as medidas aproximadas do espaço.</p></div>
+        <div class="card step"><h3>Medição gratuita</h3><p>Vamos até o local, medimos com precisão e fechamos o valor final, sem surpresas.</p></div>
+        <div class="card step"><h3>Fabricação sob medida</h3><p>Vidro cortado, temperado e lapidado nas medidas exatas do seu projeto.</p></div>
+        <div class="card step"><h3>Instalação e garantia</h3><p>Equipe própria, obra limpa e garantia de 1 ano na instalação e nas ferragens.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="diferenciais">
+    <div class="wrap">
+      <span class="kicker">Por que a Cristal</span>
+      <h2>Qualidade que você vê — e segurança que você sente</h2>
+      <p class="lead">Vidro temperado até 5x mais resistente que o comum: em caso de quebra, fragmenta em pedaços pequenos e sem pontas.</p>
+      <div class="grid grid-3" style="margin-top:38px">
+        <div class="card"><div class="icon">🛡️</div><h3>Segurança certificada</h3><p>Vidros temperados e laminados dentro das normas, com película de segurança opcional.</p></div>
+        <div class="card"><div class="icon">📐</div><h3>Medição precisa</h3><p>Levantamento no local sem custo, para o vidro encaixar perfeito na primeira vez.</p></div>
+        <div class="card"><div class="icon">🧰</div><h3>Equipe própria</h3><p>Instaladores uniformizados, pontuais e cuidadosos com a sua casa ou empresa.</p></div>
+        <div class="card"><div class="icon">💳</div><h3>Pagamento facilitado</h3><p>Pix com desconto ou cartão de crédito em até 6x. Só pague o restante na entrega.</p></div>
+        <div class="card"><div class="icon">⏱️</div><h3>Prazo garantido</h3><p>Instalação em até 7 dias úteis após a medição, com data combinada no contrato.</p></div>
+        <div class="card"><div class="icon">🤝</div><h3>Garantia de 1 ano</h3><p>Cobertura total da instalação e das ferragens, com suporte pelo WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Clientes</span>
+        <h2>Quem contratou, recomenda</h2>
+      </div>
+      <div class="grid grid-3" style="margin-top:38px">
+        <div class="card"><div class="stars">★★★★★</div><p>“O box do banheiro ficou perfeito, sem vazar uma gota. Mediram num dia e instalaram na semana seguinte.”</p><div class="who"><span class="avatar">M</span><span><b>Mariana S.</b><small>Box de banheiro</small></span></div></div>
+        <div class="card"><div class="stars">★★★★★</div><p>“Fechamos a sacada e ganhamos um ambiente novo no apartamento. Acabamento impecável e preço justo.”</p><div class="who"><span class="avatar">R</span><span><b>Roberto A.</b><small>Fechamento de sacada</small></span></div></div>
+        <div class="card"><div class="stars">★★★★★</div><p>“Espelho enorme na sala de estar, instalado em uma tarde. A equipe deixou tudo limpinho.”</p><div class="who"><span class="avatar">C</span><span><b>Camila T.</b><small>Espelho sob medida</small></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap" style="max-width:820px">
+      <div class="center">
+        <span class="kicker">Dúvidas frequentes</span>
+        <h2>Perguntas e respostas</h2>
+      </div>
+      <div style="margin-top:34px">
+        <details><summary>A medição é realmente gratuita?</summary><p>Sim. Vamos até o local, medimos e passamos o valor final sem compromisso. Você só paga se fechar o serviço.</p></details>
+        <details><summary>Qual a diferença entre vidro temperado e comum?</summary><p>O temperado passa por tratamento térmico que o deixa até 5x mais resistente. Se quebrar, vira pedacinhos sem pontas cortantes — por isso é o indicado para box, portas e sacadas.</p></details>
+        <details><summary>Quanto tempo leva para instalar?</summary><p>Em média até 7 dias úteis após a medição e aprovação. Projetos maiores, como fachadas, têm prazo combinado em contrato.</p></details>
+        <details><summary>Vocês parcelam?</summary><p>Sim: Pix com desconto ou cartão de crédito em até 6x. Trabalhamos com entrada na aprovação e o restante somente após a instalação.</p></details>
+        <details><summary>Atendem quais regiões?</summary><p>Atendemos a cidade e região metropolitana. Informe seu bairro no orçamento que confirmamos a cobertura e o prazo.</p></details>
+        <details><summary>E se o vidro quebrar depois?</summary><p>A instalação e as ferragens têm garantia de 1 ano. Para o vidro, oferecemos película de segurança e reposição com preço especial para clientes.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Contato</span>
+        <h2>Fale com a Cristal Vidraçaria</h2>
+        <p class="lead">Atendimento rápido no WhatsApp, de segunda a sábado.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="card center"><div class="icon" style="margin:0 auto 14px">💬</div><h3>WhatsApp</h3><p>(00) 90000-0000<br><small style="color:var(--muted)">número demonstrativo</small></p><a class="go" href="#orcamento">Pedir orçamento →</a></div>
+        <div class="card center"><div class="icon" style="margin:0 auto 14px">📍</div><h3>Endereço</h3><p>Rua das Palmeiras, 123<br>Centro — sua cidade/UF</p><a class="go" href="#contato">Como chegar →</a></div>
+        <div class="card center"><div class="icon" style="margin:0 auto 14px">🕐</div><h3>Horários</h3><p>Seg a Sex · 8h às 18h<br>Sábado · 8h às 12h</p><a class="go" href="#orcamento">Agendar medição →</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#inicio" style="color:#fff">
+          <svg class="gem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 90 35 50 95 10 35Z" fill="#0ea5b7"/><path d="M50 5 66 35 50 95 34 35Z" fill="#a5f3fc"/></svg>
+          <span>Cristal<small style="color:#8fc3cd">Vidraçaria</small></span>
+        </a>
+        <p style="margin-top:16px;max-width:300px">Vidros sob medida com instalação profissional, segurança certificada e garantia de 1 ano.</p>
+      </div>
+      <div><h4>Serviços</h4><ul>
+        <li><a href="#servicos">Box de banheiro</a></li><li><a href="#servicos">Fechamento de sacada</a></li>
+        <li><a href="#servicos">Espelhos</a></li><li><a href="#servicos">Portas e janelas</a></li>
+      </ul></div>
+      <div><h4>Empresa</h4><ul>
+        <li><a href="#galeria">Galeria</a></li><li><a href="#processo">Como funciona</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li><li><a href="#faq">Dúvidas frequentes</a></li>
+      </ul></div>
+      <div><h4>Contato</h4><ul>
+        <li><a href="#orcamento">Orçamento no WhatsApp</a></li>
+        <li>Rua das Palmeiras, 123</li><li>Seg–Sex 8h–18h · Sáb 8h–12h</li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year"></span> Cristal Vidraçaria. Todos os direitos reservados.</span>
+      <span>Site demonstrativo — marca, preços, depoimentos e contatos são exemplos para apresentação.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#orcamento" aria-label="Pedir orçamento no WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3Zm5.9 16.6c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.6l1 2.4c.1.2.2.5 0 .8l-.4.7-.5.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.4 1.1c.3.2.5.3.6.4 0 .1 0 .7-.3 1.4Z"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button class="close" id="lbClose" aria-label="Fechar">✕</button>
+  <figure><div id="lbArt"></div><figcaption><b id="lbTitle"></b><br><span id="lbSub" style="color:var(--muted)"></span></figcaption></figure>
+</div>
+
+<script>
+"use strict";
+/* ===== Configuração demonstrativa =====
+   Troque pelo WhatsApp real da vidraçaria (DDI+DDD+número, só dígitos). */
+const WHATSAPP_NUMBER = "5500000000000";
+
+const SERVICES = [
+  {id:"box",       icon:"🚿", name:"Box de Banheiro",        desc:"Box de correr, de abrir ou fixo em vidro temperado 8mm, com ferragens em inox e vedação anti-vazamento.", price:650,  unit:"m²"},
+  {id:"sacada",    icon:"🌇", name:"Fechamento de Sacada",   desc:"Sistema retrátil ou deslizante que transforma a sacada em um novo ambiente, com vedação contra chuva e vento.", price:780,  unit:"m²"},
+  {id:"espelho",   icon:"🪞", name:"Espelhos Sob Medida",    desc:"Espelhos lapidados ou bisotados para banheiros, salas, academias e lojas, com instalação segura.", price:420,  unit:"m²"},
+  {id:"porta",     icon:"🚪", name:"Portas de Vidro",        desc:"Portas de correr, pivotantes e de abrir em vidro temperado, com puxadores e fechaduras de qualidade.", price:720,  unit:"m²"},
+  {id:"janela",    icon:"🪟", name:"Janelas de Vidro",       desc:"Janelas de correr e maxim-ar em vidro temperado, mais luz natural e isolamento acústico.", price:580,  unit:"m²"},
+  {id:"fachada",   icon:"🏢", name:"Fachadas Comerciais",    desc:"Vitrines e fachadas em vidro temperado ou laminado para lojas e escritórios, com projeto sob medida.", price:890,  unit:"m²"},
+  {id:"guarda",    icon:"🛡️", name:"Guarda-Corpo",           desc:"Guarda-corpos de vidro para escadas, sacadas e mezaninos, com fixação em inox e máxima segurança.", price:950,  unit:"m²"},
+  {id:"tampos",    icon:"✨", name:"Tampos e Prateleiras",   desc:"Tampos de mesa, prateleiras e divisórias em vidro temperado com bordas lapidadas e polidas.", price:380,  unit:"m²"}
+];
+
+/* Ilustrações SVG da galeria (geradas no próprio site, sem imagens externas) */
+function scene(kind, c1, c2){
+  const glass = '<rect x="70" y="60" width="460" height="280" fill="url(#g'+kind+')" stroke="#0b3b49" stroke-width="8"/>' +
+    '<path d="M120 330 L260 80 L305 80 L175 330Z" fill="#fff" opacity=".30"/>';
+  const defs = '<defs><linearGradient id="g'+kind+'" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs>';
+  const extras = {
+    banheiro:'<rect x="110" y="95" width="14" height="70" rx="7" fill="#7ba7b5"/><circle cx="117" cy="92" r="17" fill="#94b8c4"/>' +
+      '<g stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"><line x1="100" y1="130" x2="92" y2="165"/><line x1="117" y1="132" x2="117" y2="170"/><line x1="134" y1="130" x2="142" y2="165"/></g>' +
+      '<line x1="300" y1="60" x2="300" y2="340" stroke="#0b3b49" stroke-width="7"/><rect x="272" y="185" width="10" height="64" rx="5" fill="#0b3b49"/>' +
+      '<rect x="400" y="250" width="92" height="90" rx="10" fill="#fff" opacity=".85"/><ellipse cx="446" cy="262" rx="34" ry="10" fill="#cfe9ee"/>',
+    sacada:'<circle cx="452" cy="105" r="30" fill="#fde68a"/>' +
+      '<rect x="95" y="205" width="58" height="135" fill="#94b8c4"/><rect x="430" y="185" width="62" height="155" fill="#7ba7b5"/>' +
+      '<line x1="185" y1="60" x2="185" y2="340" stroke="#0b3b49" stroke-width="7"/><line x1="300" y1="60" x2="300" y2="340" stroke="#0b3b49" stroke-width="7"/><line x1="415" y1="60" x2="415" y2="340" stroke="#0b3b49" stroke-width="7"/>' +
+      '<rect x="252" y="292" width="96" height="48" rx="8" fill="#0ea5b7"/><path d="M300 292c0-30-16-40-32-46 4 18 14 34 32 46Zm0 0c2-32 18-44 36-48-3 20-15 37-36 48Z" fill="#22b573"/>',
+    espelho:'<rect x="185" y="45" width="230" height="310" rx="115" fill="url(#g'+kind+')" stroke="#c9a24b" stroke-width="10"/>' +
+      '<path d="M245 335 L340 80 L375 80 L285 335Z" fill="#fff" opacity=".4"/>' +
+      '<rect x="120" y="330" width="360" height="16" rx="8" fill="#8a6d3b"/>' +
+      '<circle cx="150" cy="308" r="20" fill="#f5a623"/><rect x="440" y="282" width="16" height="48" rx="6" fill="#0ea5b7"/>',
+    comercial:'<rect x="70" y="60" width="460" height="58" fill="#0b3b49"/>' +
+      '<text x="300" y="99" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="30" font-weight="800" fill="#a5f3fc">SUA LOJA</text>' +
+      '<line x1="225" y1="118" x2="225" y2="340" stroke="#0b3b49" stroke-width="7"/><line x1="375" y1="118" x2="375" y2="340" stroke="#0b3b49" stroke-width="7"/>' +
+      '<rect x="262" y="210" width="76" height="130" fill="none" stroke="#0b3b49" stroke-width="6"/><rect x="322" y="262" width="8" height="42" rx="4" fill="#0b3b49"/>' +
+      '<rect x="105" y="255" width="88" height="62" rx="8" fill="#fff" opacity=".8"/><rect x="408" y="255" width="88" height="62" rx="8" fill="#fff" opacity=".8"/>'
+  };
+  return '<svg viewBox="0 0 600 400" role="img">' + defs +
+    '<rect width="600" height="400" fill="#eaf7f9"/><rect y="340" width="600" height="60" fill="#c8dde3"/>' +
+    glass + (extras[kind] || "") + '</svg>';
+}
+
+const WORKS = [
+  {cat:"banheiro", kind:"banheiro", c1:"#bae6fd", c2:"#e0f7fa", title:"Box de correr temperado 8mm", sub:"Banheiro suíte · ferragens inox"},
+  {cat:"sacada",   kind:"sacada",   c1:"#7dd3fc", c2:"#e0f7fa", title:"Fechamento de sacada retrátil", sub:"Apartamento · vidro incolor 10mm"},
+  {cat:"espelhos", kind:"espelho",  c1:"#e0f2fe", c2:"#f8fafc", title:"Espelho orgânico com moldura", sub:"Sala de estar · lapidado"},
+  {cat:"comercial",kind:"comercial",c1:"#a5f3fc", c2:"#ecfeff", title:"Fachada de loja em vidro", sub:"Comércio · temperado 10mm"},
+  {cat:"banheiro", kind:"banheiro", c1:"#a7f3d0", c2:"#ecfdf5", title:"Box fixo + porta de abrir", sub:"Banheiro social · vidro verde"},
+  {cat:"sacada",   kind:"sacada",   c1:"#fde68a", c2:"#fef9c3", title:"Sacada gourmet envidraçada", sub:"Cobertura · sistema deslizante"},
+  {cat:"espelhos", kind:"espelho",  c1:"#ddd6fe", c2:"#f5f3ff", title:"Espelho de parede inteira", sub:"Academia · painéis sob medida"},
+  {cat:"comercial",kind:"comercial",c1:"#bae6fd", c2:"#f0f9ff", title:"Vitrine com porta pivotante", sub:"Escritório · vidro laminado"},
+  {cat:"banheiro", kind:"banheiro", c1:"#fbcfe8", c2:"#fdf2f8", title:"Box até o teto", sub:"Banheiro master · preto fosco"}
+];
+
+/* ===== Render: serviços ===== */
+const money = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+document.getElementById("services").innerHTML = SERVICES.map(s =>
+  '<article class="card"><div class="icon">'+s.icon+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p>' +
+  '<div class="price"><small>a partir de</small> '+money(s.price)+'/'+s.unit+'</div>' +
+  '<a class="go" href="#orcamento" data-service="'+s.id+'">Calcular orçamento →</a></article>'
+).join("");
+
+/* ===== Render: galeria + filtro + lightbox ===== */
+const gallery = document.getElementById("gallery");
+gallery.innerHTML = WORKS.map((w,i) =>
+  '<figure class="work" data-cat="'+w.cat+'" data-i="'+i+'" tabindex="0" role="button" aria-label="Ampliar: '+w.title+'">' +
+  scene(w.kind,w.c1,w.c2) +
+  '<figcaption><b>'+w.title+'</b><span>'+w.sub+'</span></figcaption></figure>'
+).join("");
+
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest("button"); if(!btn) return;
+  document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("active", b === btn));
+  const f = btn.dataset.f;
+  document.querySelectorAll(".work").forEach(w => w.classList.toggle("hide", f !== "todos" && w.dataset.cat !== f));
+});
+
+const lb = document.getElementById("lightbox");
+function openLb(i){
+  const w = WORKS[i];
+  document.getElementById("lbArt").innerHTML = scene(w.kind,w.c1,w.c2);
+  document.getElementById("lbTitle").textContent = w.title;
+  document.getElementById("lbSub").textContent = w.sub;
+  lb.classList.add("open");
+}
+gallery.addEventListener("click", e => { const w = e.target.closest(".work"); if(w) openLb(+w.dataset.i); });
+gallery.addEventListener("keydown", e => { const w = e.target.closest(".work"); if(w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(+w.dataset.i); } });
+document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+lb.addEventListener("click", e => { if(e.target === lb) lb.classList.remove("open"); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") lb.classList.remove("open"); });
+
+/* ===== Orçamento ===== */
+const $ = id => document.getElementById(id);
+$("qService").innerHTML = SERVICES.map(s => '<option value="'+s.id+'">'+s.icon+" "+s.name+"</option>").join("");
+
+document.querySelectorAll("[data-service]").forEach(a =>
+  a.addEventListener("click", () => { $("qService").value = a.dataset.service; calc(); })
+);
+
+function currentQuote(){
+  const svc = SERVICES.find(s => s.id === $("qService").value) || SERVICES[0];
+  const qty = Math.max(1, Math.min(50, +$("qQty").value || 1));
+  const w = Math.max(0, +$("qWidth").value || 0);
+  const h = Math.max(0, +$("qHeight").value || 0);
+  const area = Math.max(w * h, 0.5); /* área mínima de cobrança: 0,5 m² */
+  const glassFactor = +$("qGlass").value;
+  const finish = +$("qFinish").value;
+  const installFactor = +$("qInstall").value;
+  const base = svc.price * area * qty;
+  const withGlass = base * glassFactor;
+  const subtotal = (withGlass + finish * qty) * installFactor;
+  return {svc, qty, w, h, area, base, glassExtra: withGlass - base, finish: finish * qty,
+          installDiscount: subtotal - (withGlass + finish * qty), total: subtotal};
+}
+
+function calc(){
+  const q = currentQuote();
+  $("rTotal").textContent = money(q.total);
+  $("rRange").textContent = "Faixa provável: " + money(q.total * 0.92) + " a " + money(q.total * 1.12) + " (após medição)";
+  const lines = [
+    [q.svc.name + " · " + q.area.toFixed(2).replace(".",",") + " m² × " + q.qty, money(q.base)],
+    ["Tipo de vidro", q.glassExtra > 0.5 ? "+ " + money(q.glassExtra) : "incluso"],
+    ["Ferragens / acabamento", q.finish > 0 ? "+ " + money(q.finish) : "padrão incluso"],
+    ["Instalação", q.installDiscount < -0.5 ? "− " + money(-q.installDiscount) + " (só vidro)" : "inclusa"]
+  ];
+  $("rLines").innerHTML = lines.map(l => "<li><span>"+l[0]+"</span><b>"+l[1]+"</b></li>").join("");
+  return q;
+}
+["qService","qQty","qWidth","qHeight","qGlass","qFinish","qInstall"].forEach(id =>
+  $(id).addEventListener("input", calc)
+);
+calc();
+
+function quoteMessage(){
+  const q = calc();
+  const name = $("qName").value.trim();
+  const lines = [
+    "Olá, Cristal Vidraçaria! Quero um orçamento. 💎",
+    "",
+    "👤 Nome: " + (name || "(não informado)"),
+    "🛠️ Serviço: " + q.svc.name,
+    "📐 Medidas aprox.: " + q.w.toFixed(2).replace(".",",") + "m × " + q.h.toFixed(2).replace(".",",") + "m (" + q.area.toFixed(2).replace(".",",") + " m²) · Qtd: " + q.qty,
+    "🪟 Vidro: " + $("qGlass").selectedOptions[0].textContent,
+    "🔩 Acabamento: " + $("qFinish").selectedOptions[0].textContent,
+    "🧰 " + $("qInstall").selectedOptions[0].textContent
+  ];
+  if($("qCity").value.trim()) lines.push("📍 Cidade/bairro: " + $("qCity").value.trim());
+  if($("qPhone").value.trim()) lines.push("📱 Meu WhatsApp: " + $("qPhone").value.trim());
+  if($("qNotes").value.trim()) lines.push("📝 Obs.: " + $("qNotes").value.trim());
+  lines.push("", "💰 Estimativa do site: " + money(q.total),
+             "Podem agendar a medição gratuita? Obrigado!");
+  return lines.join("\n");
+}
+
+$("sendWa").addEventListener("click", () => {
+  if(!$("qName").value.trim()){
+    $("qName").focus();
+    $("qName").style.borderColor = "#e11d48";
+    $("protocol").style.display = "block";
+    $("protocol").textContent = "⚠️ Informe seu nome para enviar o pedido.";
+    return;
+  }
+  $("qName").style.borderColor = "";
+  const proto = "CV-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
+  try{
+    const saved = JSON.parse(localStorage.getItem("cristal-orcamentos") || "[]");
+    saved.push({proto, date:new Date().toISOString(), message:quoteMessage()});
+    localStorage.setItem("cristal-orcamentos", JSON.stringify(saved));
+  }catch(e){/* armazenamento indisponível: segue sem salvar */}
+  $("protocol").style.display = "block";
+  $("protocol").textContent = "✅ Pedido " + proto + " gerado! Abrindo o WhatsApp (demonstração)…";
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(quoteMessage()), "_blank");
+});
+
+$("copyQuote").addEventListener("click", async () => {
+  const text = quoteMessage();
+  try{ await navigator.clipboard.writeText(text); $("copyQuote").textContent = "✅ Resumo copiado!"; }
+  catch(e){ $("copyQuote").textContent = "⚠️ Não foi possível copiar"; }
+  setTimeout(() => $("copyQuote").textContent = "📋 Copiar resumo", 2500);
+});
+
+/* Menu mobile + ano */
+$("burger").addEventListener("click", () => $("menu").classList.toggle("open"));
+document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => $("menu").classList.remove("open")));
+$("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
