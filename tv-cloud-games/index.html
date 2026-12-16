@@ -14,12 +14,15 @@ h1{font-size:clamp(34px,5vw,72px);margin:0}.sub{font-size:clamp(17px,2vw,26px);o
 .btn:focus{border-color:#fff;outline:none;transform:scale(1.05)}
 .panel{background:rgba(0,0,0,.35);border-radius:20px;padding:22px;margin-top:24px;font-size:19px;line-height:1.55}
 #pad{white-space:pre-wrap;font-family:monospace;font-size:17px}
-.keys{opacity:.85;margin-top:18px;font-size:17px}
+.section{font-size:clamp(26px,3vw,42px);margin:38px 0 6px}.badge{display:inline-block;background:#8cc63f;color:#06130a;font-weight:bold;border-radius:999px;padding:5px 12px;font-size:15px}.keys{opacity:.85;margin-top:18px;font-size:17px}
 </style></head><body>
 <h1>🎮 CoinGAMES TV</h1>
 <p class="sub">Jogos em nuvem na sua TCL Android TV — use setas do controle, OK para abrir, Voltar para retornar.</p>
 
-<div class="grid" id="grid"></div>
+<h2 class="section">☁️ Nuvem oficial</h2><div class="grid" id="grid"></div>
+<h2 class="section">✅ Jogos licenciados e grátis oficiais</h2>
+<p class="sub">Só links oficiais/legais. Sem ROM pirata, sem download duvidoso. Alguns serviços são grátis, outros pedem assinatura ou biblioteca própria.</p>
+<div class="grid" id="licensed"></div>
 
 <div class="bar">
 <button class="btn" id="fullscreen">⛶ Tela cheia</button>
@@ -38,23 +41,32 @@ h1{font-size:clamp(34px,5vw,72px);margin:0}.sub{font-size:clamp(17px,2vw,26px);o
 
 <script>
 const services=[
-{id:'gfn',icon:'🟢',name:'GeForce NOW',desc:'Jogos de PC em nuvem da NVIDIA. Plano grátis com fila.',url:'https://play.geforcenow.com/'},
-{id:'xbox',icon:'🟩',name:'Xbox Cloud Gaming',desc:'Jogos Xbox em nuvem com Game Pass Ultimate.',url:'https://www.xbox.com/play'},
-{id:'boosteroid',icon:'🚀',name:'Boosteroid',desc:'PC em nuvem para sua biblioteca de jogos.',url:'https://cloud.boosteroid.com/'},
-{id:'luna',icon:'🌙',name:'Amazon Luna',desc:'Jogos em nuvem da Amazon.',url:'https://luna.amazon.com/'}
+{id:'gfn',icon:'🟢',name:'GeForce NOW',badge:'GRÁTIS com fila',desc:'Jogos de PC em nuvem da NVIDIA. Plano Free oficial, com fila e sessões limitadas.',url:'https://play.geforcenow.com/'},
+{id:'xbox',icon:'🟩',name:'Xbox Cloud Gaming',badge:'Licenciado',desc:'Jogos Xbox em nuvem. Exige Game Pass Ultimate ou jogos compatíveis da sua conta.',url:'https://www.xbox.com/play'},
+{id:'boosteroid',icon:'🚀',name:'Boosteroid',badge:'Licenciado',desc:'PC em nuvem para jogar sua biblioteca própria nas lojas oficiais.',url:'https://cloud.boosteroid.com/'},
+{id:'luna',icon:'🌙',name:'Amazon Luna',badge:'Licenciado',desc:'Jogos em nuvem da Amazon, conforme assinatura/biblioteca.',url:'https://luna.amazon.com/'}
+];
+const licensed=[
+{id:'itchfree',icon:'🕹️',name:'itch.io — Jogos Grátis',badge:'GRÁTIS oficial',desc:'Jogos indie gratuitos publicados pelos próprios criadores no itch.io.',url:'https://itch.io/games/free'},
+{id:'itchbrowser',icon:'🌐',name:'itch.io — Jogar no navegador',badge:'GRÁTIS oficial',desc:'Jogos HTML5 de criadores independentes, direto no navegador da TV.',url:'https://itch.io/games/html5'},
+{id:'playstore',icon:'▶️',name:'Google Play — Jogos Android TV',badge:'Oficial',desc:'Loja oficial da TCL Android TV: jogos grátis e pagos licenciados.',url:'https://play.google.com/store/games'},
+{id:'steamremote',icon:'💻',name:'Steam Remote Play',badge:'Sua biblioteca',desc:'Transmita jogos da sua biblioteca Steam do PC para outro aparelho, oficialmente.',url:'https://store.steampowered.com/remoteplay'},
+{id:'epicfree',icon:'🎁',name:'Epic Games — Jogos Grátis',badge:'GRÁTIS oficial',desc:'Jogos gratuitos semanais oficiais da Epic para sua biblioteca.',url:'https://store.epicgames.com/pt-BR/free-games'},
+{id:'gogfree',icon:'🏰',name:'GOG — Jogos Grátis',badge:'GRÁTIS oficial',desc:'Catálogo oficial de jogos gratuitos e clássicos licenciados da GOG.',url:'https://www.gog.com/pt/games?priceRange=0,0'}
 ];
 let favs=JSON.parse(localStorage.getItem('cgtv-favs')||'[]');
-const grid=document.getElementById('grid');
-function render(){
- grid.innerHTML='';
- [...services].sort((a,b)=>(favs.includes(b.id)-favs.includes(a.id))).forEach(s=>{
+const grid=document.getElementById('grid');const licensedGrid=document.getElementById('licensed');
+function renderInto(el,list){
+ el.innerHTML='';
+ [...list].sort((a,b)=>(favs.includes(b.id)-favs.includes(a.id))).forEach(s=>{
   const d=document.createElement('div');d.className='card';d.tabIndex=0;d.dataset.id=s.id;
-  d.innerHTML=`<div class="icon">${s.icon}</div><h2>${s.name} <span class="fav">${favs.includes(s.id)?'★':''}</span></h2><p>${s.desc}</p><p><b>OK</b> abrir · <b>F</b> favoritar</p>`;
+  d.innerHTML=`<div class="icon">${s.icon}</div><span class="badge">${s.badge||'Oficial'}</span><h2>${s.name} <span class="fav">${favs.includes(s.id)?'★':''}</span></h2><p>${s.desc}</p><p><b>OK</b> abrir · <b>F</b> favoritar</p>`;
   d.onclick=()=>openService(s);
   d.onkeydown=e=>{if(e.key==='Enter')openService(s);if(e.key.toLowerCase()==='f')toggleFav(s.id)};
-  grid.appendChild(d);
+  el.appendChild(d);
  });
 }
+function render(){renderInto(grid,services);renderInto(licensedGrid,licensed)}
 function openService(s){document.getElementById('result').textContent='Abrindo '+s.name+' oficial…';location.href=s.url}
 function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('cgtv-favs',JSON.stringify(favs));const cur=document.activeElement.dataset.id;render();document.querySelector(`[data-id="${cur}"]`)?.focus()}
 render();document.querySelector('.card').focus();
