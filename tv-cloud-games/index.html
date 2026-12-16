@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoinGAMES TV — Jogos em Nuvem</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at 20% 0,#173a7a,#050914 60%);color:#fff;min-height:100vh;padding:4vh 4vw}
+h1{font-size:clamp(34px,5vw,72px);margin:0}.sub{font-size:clamp(17px,2vw,26px);opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin:34px 0}
+.card{background:rgba(255,255,255,.09);border:3px solid transparent;border-radius:24px;padding:26px;outline:none;transition:.15s;cursor:pointer}
+.card:focus,.card.sel{border-color:#8cc63f;transform:scale(1.04);background:rgba(140,198,63,.22);box-shadow:0 0 35px rgba(140,198,63,.45)}
+.card h2{font-size:30px;margin:8px 0}.card p{font-size:18px;line-height:1.4;opacity:.9}.icon{font-size:52px}
+.fav{color:#ffd54a;font-size:24px}
+.bar{display:flex;gap:14px;flex-wrap:wrap}.btn{background:#105ea3;color:#fff;border:3px solid transparent;border-radius:16px;padding:16px 22px;font-size:20px;cursor:pointer}
+.btn:focus{border-color:#fff;outline:none;transform:scale(1.05)}
+.panel{background:rgba(0,0,0,.35);border-radius:20px;padding:22px;margin-top:24px;font-size:19px;line-height:1.55}
+#pad{white-space:pre-wrap;font-family:monospace;font-size:17px}
+.keys{opacity:.85;margin-top:18px;font-size:17px}
+</style></head><body>
+<h1>🎮 CoinGAMES TV</h1>
+<p class="sub">Jogos em nuvem na sua TCL Android TV — use setas do controle, OK para abrir, Voltar para retornar.</p>
+
+<div class="grid" id="grid"></div>
+
+<div class="bar">
+<button class="btn" id="fullscreen">⛶ Tela cheia</button>
+<button class="btn" id="speed">📶 Testar internet</button>
+<button class="btn" id="padtest">🕹️ Testar controle</button>
+</div>
+
+<div class="panel"><b>Resultado:</b> <span id="result">Escolha um serviço acima. O login é feito só no site oficial de cada serviço.</span></div>
+
+<div class="panel"><b>🕹️ Controle sem fio Bluetooth / USB</b>
+<div id="pad">Nenhum controle detectado ainda. Aperte qualquer botão do controle.</div>
+<p><b>Parear na TCL:</b> Configurações → Controles remotos e acessórios → Adicionar acessório → coloque o controle em modo pareamento (Xbox: segure o botão de parear; PlayStation: Share + PS; genérico: Home + X/Y conforme manual) → selecione na TV. USB: ligue o cabo/adaptador na porta USB da TV e aperte um botão.</p>
+<p>No teste, mexa os analógicos e aperte botões: os valores aparecem aqui. No menu, D-pad/analógico esquerdo navega, A/✕ abre, B/○ volta.</p></div>
+
+<p class="keys">Teclas: ← ↑ → ↓ navegar · OK/Enter abrir · F favoritar · Voltar/Esc retornar · Controle: A abrir, B voltar</p>
+
+<script>
+const services=[
+{id:'gfn',icon:'🟢',name:'GeForce NOW',desc:'Jogos de PC em nuvem da NVIDIA. Plano grátis com fila.',url:'https://play.geforcenow.com/'},
+{id:'xbox',icon:'🟩',name:'Xbox Cloud Gaming',desc:'Jogos Xbox em nuvem com Game Pass Ultimate.',url:'https://www.xbox.com/play'},
+{id:'boosteroid',icon:'🚀',name:'Boosteroid',desc:'PC em nuvem para sua biblioteca de jogos.',url:'https://cloud.boosteroid.com/'},
+{id:'luna',icon:'🌙',name:'Amazon Luna',desc:'Jogos em nuvem da Amazon.',url:'https://luna.amazon.com/'}
+];
+let favs=JSON.parse(localStorage.getItem('cgtv-favs')||'[]');
+const grid=document.getElementById('grid');
+function render(){
+ grid.innerHTML='';
+ [...services].sort((a,b)=>(favs.includes(b.id)-favs.includes(a.id))).forEach(s=>{
+  const d=document.createElement('div');d.className='card';d.tabIndex=0;d.dataset.id=s.id;
+  d.innerHTML=`<div class="icon">${s.icon}</div><h2>${s.name} <span class="fav">${favs.includes(s.id)?'★':''}</span></h2><p>${s.desc}</p><p><b>OK</b> abrir · <b>F</b> favoritar</p>`;
+  d.onclick=()=>openService(s);
+  d.onkeydown=e=>{if(e.key==='Enter')openService(s);if(e.key.toLowerCase()==='f')toggleFav(s.id)};
+  grid.appendChild(d);
+ });
+}
+function openService(s){document.getElementById('result').textContent='Abrindo '+s.name+' oficial…';location.href=s.url}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('cgtv-favs',JSON.stringify(favs));const cur=document.activeElement.dataset.id;render();document.querySelector(`[data-id="${cur}"]`)?.focus()}
+render();document.querySelector('.card').focus();
+
+function focusables(){return [...document.querySelectorAll('.card,.btn')]}
+function move(dx,dy){
+ const els=focusables(),cur=document.activeElement,i=els.indexOf(cur);if(i<0){els[0].focus();return}
+ const r=cur.getBoundingClientRect();let best=null,score=1e18;
+ els.forEach(el=>{if(el===cur)return;const q=el.getBoundingClientRect();
+  const vx=q.left-r.left,vy=q.top-r.top;
+  if(dx&&Math.sign(vx)!==dx)return;if(dy&&Math.sign(vy)!==dy)return;
+  const sc=Math.abs(dx?vy:vx)*3+Math.abs(dx?vx:vy);if(sc<score){score=sc;best=el}});
+ (best||els[(i+1)%els.length]).focus();
+}
+document.addEventListener('keydown',e=>{
+ const k=e.key;
+ if(k==='ArrowLeft'){move(-1,0);e.preventDefault()}
+ if(k==='ArrowRight'){move(1,0);e.preventDefault()}
+ if(k==='ArrowUp'){move(0,-1);e.preventDefault()}
+ if(k==='ArrowDown'){move(0,1);e.preventDefault()}
+ if(['Escape','GoBack','BrowserBack','Backspace'].includes(k)){history.back();e.preventDefault()}
+});
+document.getElementById('fullscreen').onclick=()=>document.documentElement.requestFullscreen?.();
+document.getElementById('speed').onclick=async()=>{
+ const out=document.getElementById('result');out.textContent='Testando…';
+ try{
+  const t0=performance.now();await fetch(location.href,{cache:'no-store'});const ping=Math.round(performance.now()-t0);
+  const bytes=2000000,t1=performance.now();
+  const r=await fetch('https://speed.cloudflare.com/__down?bytes='+bytes,{cache:'no-store'});
+  const buf=await r.arrayBuffer();const sec=(performance.now()-t1)/1000;
+  const mbps=(buf.byteLength*8/sec/1e6).toFixed(1);
+  out.textContent=`Ping aprox. ${ping} ms · Download aprox. ${mbps} Mbps. Para nuvem: 25 Mbps+ e cabo/5GHz recomendado.`;
+ }catch(e){out.textContent='Não consegui medir agora. Verifique Wi-Fi 5GHz ou cabo de rede.'}
+};
+document.getElementById('padtest').onclick=()=>document.getElementById('pad').scrollIntoView({behavior:'smooth'});
+
+// Gamepad API: navegação + teste
+let lastPad=0,prevButtons=[];
+function padLoop(ts){
+ const pads=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];
+ const el=document.getElementById('pad');
+ if(pads.length){
+  const p=pads[0];
+  const pressed=p.buttons.map((b,i)=>b.pressed?i:null).filter(x=>x!==null);
+  el.textContent=`Conectado: ${p.id}\nBotões apertados: ${pressed.length?pressed.join(', '):'nenhum'}\nAnalógico esquerdo: X ${p.axes[0]?.toFixed(2)} Y ${p.axes[1]?.toFixed(2)}\nAnalógico direito: X ${p.axes[2]?.toFixed(2)} Y ${p.axes[3]?.toFixed(2)}`;
+  if(ts-lastPad>220){
+   const ax=p.axes[0]||0,ay=p.axes[1]||0;
+   if(p.buttons[14]?.pressed||ax<-0.6){move(-1,0);lastPad=ts}
+   else if(p.buttons[15]?.pressed||ax>0.6){move(1,0);lastPad=ts}
+   else if(p.buttons[12]?.pressed||ay<-0.6){move(0,-1);lastPad=ts}
+   else if(p.buttons[13]?.pressed||ay>0.6){move(0,1);lastPad=ts}
+  }
+  // A (0) abre, B (1) volta — só na transição
+  if(p.buttons[0]?.pressed&&!prevButtons[0])document.activeElement.click?.();
+  if(p.buttons[1]?.pressed&&!prevButtons[1])history.back();
+  prevButtons=p.buttons.map(b=>b.pressed);
+ }
+ requestAnimationFrame(padLoop);
+}
+window.addEventListener('gamepadconnected',e=>{document.getElementById('result').textContent='Controle conectado: '+e.gamepad.id});
+requestAnimationFrame(padLoop);
+</script></body></html>
