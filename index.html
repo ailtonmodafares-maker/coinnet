@@ -181,6 +181,62 @@ footer{background:#0b4d88;border-top:6px solid #8CC63F;color:#dceefa}footer h4{c
 .bub.bot{background:#eef6fc}.bub.me{background:#8CC63F;color:#12324f}.chat .foot{border-top-color:#d6e7f3}
 .chatbtn{background:#8CC63F;color:#12324f}
 .note{color:#557086}
+
+/* Banners animados CoinNET */
+.hero{background:linear-gradient(115deg,#0b4d88,#105EA3 45%,#2b83c4 72%,#105EA3);background-size:220% 220%;animation:heroFlow 12s ease-in-out infinite alternate}
+@keyframes heroFlow{from{background-position:0% 45%}to{background-position:100% 55%}}
+.hero-fibers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-fibers i{position:absolute;left:-18%;width:62%;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(140,198,63,.95),rgba(255,255,255,.95),transparent);filter:drop-shadow(0 0 8px rgba(140,198,63,.75));transform:rotate(-13deg);animation:fiberRun 5.8s linear infinite}
+.hero-fibers i:nth-child(1){top:18%}.hero-fibers i:nth-child(2){top:34%;animation-delay:-1.5s}.hero-fibers i:nth-child(3){top:52%;animation-delay:-3s}.hero-fibers i:nth-child(4){top:70%;animation-delay:-4.2s}.hero-fibers i:nth-child(5){top:86%;animation-delay:-2.3s}
+@keyframes fiberRun{from{transform:translateX(-55%) rotate(-13deg);opacity:0}18%{opacity:1}82%{opacity:1}to{transform:translateX(235%) rotate(-13deg);opacity:0}}
+.hero-signal{position:absolute;right:5%;bottom:-92px;width:300px;height:300px;border:3px solid rgba(140,198,63,.34);border-radius:50%;animation:signalPulse 3.4s ease-out infinite;pointer-events:none}
+.hero-signal:before,.hero-signal:after{content:"";position:absolute;inset:42px;border:3px solid rgba(255,255,255,.22);border-radius:50%}
+.hero-signal:after{inset:88px;border-color:rgba(140,198,63,.5)}
+@keyframes signalPulse{0%{transform:scale(.82);opacity:.35}55%{opacity:1}100%{transform:scale(1.12);opacity:.25}}
+.hero .eyebrow{animation:heroRise .8s ease both}.hero h1{animation:heroRise .9s .12s ease both}.hero p{animation:heroRise .9s .24s ease both}.hero .badges .badge{animation:badgeFloat 3.8s ease-in-out infinite}.hero .badges .badge:nth-child(2){animation-delay:-.9s}.hero .badges .badge:nth-child(3){animation-delay:-1.8s}.hero .badges .badge:nth-child(4){animation-delay:-2.7s}
+@keyframes heroRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mega-card{position:relative;overflow:hidden;animation:cardFloat 5.5s ease-in-out infinite}
+.mega-card:after{content:"";position:absolute;top:-45%;bottom:-45%;left:-35%;width:34%;background:linear-gradient(90deg,transparent,rgba(140,198,63,.32),transparent);transform:rotate(18deg);animation:cardShine 4.6s ease-in-out infinite;pointer-events:none}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotate(1.2deg)}50%{transform:translateY(-12px) rotate(.4deg)}}
+@keyframes cardShine{0%,55%{left:-40%}85%,100%{left:125%}}
+.banner-carousel{padding:34px 0 8px;background:#fff}
+.carousel-shell{position:relative;overflow:hidden;border-radius:30px;box-shadow:0 24px 60px rgba(16,94,163,.22);isolation:isolate}
+.carousel-track{display:flex;transition:transform .75s cubic-bezier(.22,.8,.24,1)}
+.promo-slide{position:relative;flex:0 0 100%;min-height:350px;padding:48px clamp(26px,6vw,72px);overflow:hidden;color:#fff;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:34px;background:linear-gradient(115deg,#0b4d88,#105EA3 58%,#2b83c4)}
+.promo-slide.combo-slide{background:linear-gradient(115deg,#105EA3,#0b4d88 55%,#315f10)}
+.promo-slide.mobile-slide{background:linear-gradient(115deg,#12324f,#105EA3 52%,#5d9b22)}
+.promo-slide:before{content:"";position:absolute;width:520px;height:520px;right:-150px;top:-230px;border:52px solid rgba(140,198,63,.22);border-radius:50%;animation:slideOrbit 13s linear infinite}
+.promo-slide:after{content:"";position:absolute;left:-8%;bottom:34px;width:58%;height:4px;border-radius:99px;background:linear-gradient(90deg,transparent,#8CC63F,#fff,transparent);transform:rotate(-8deg);animation:slideBeam 4.8s linear infinite}
+@keyframes slideOrbit{to{transform:rotate(360deg)}}
+@keyframes slideBeam{from{transform:translateX(-45%) rotate(-8deg);opacity:0}25%,75%{opacity:1}to{transform:translateX(145%) rotate(-8deg);opacity:0}}
+.promo-copy,.promo-visual{position:relative;z-index:2}
+.promo-kicker{display:inline-block;padding:7px 13px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-weight:1000;letter-spacing:.14em;font-size:.76rem;background:rgba(255,255,255,.12)}
+.promo-slide h2{color:#fff;font-size:clamp(2.2rem,5vw,4.4rem);line-height:.98;margin:16px 0 14px}
+.promo-slide h2 strong{color:#8CC63F}
+.promo-slide p{font-size:1.12rem;color:#e8f4fc;max-width:580px;margin-bottom:24px}
+.promo-visual{min-height:230px;display:grid;place-items:center}
+.speed-orb{width:min(290px,72vw);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 28%,#fff 0 9%,#dff1fd 10% 24%,#8CC63F 25% 43%,#105EA3 44% 68%,#0b4d88 69%);box-shadow:0 28px 55px rgba(4,43,76,.38),inset 0 0 0 12px rgba(255,255,255,.24);animation:orbFloat 4.8s ease-in-out infinite}
+.speed-orb b{font-size:clamp(4rem,9vw,6.6rem);line-height:.85;text-shadow:0 4px 18px rgba(11,77,136,.45)}
+.speed-orb span{font-weight:1000;letter-spacing:.24em}
+@keyframes orbFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.combo-tiles{display:grid;grid-template-columns:repeat(2,132px);gap:16px;transform:rotate(-3deg)}
+.combo-tiles div{height:112px;border-radius:24px;background:rgba(255,255,255,.96);color:#105EA3;display:grid;place-items:center;text-align:center;font-weight:1000;box-shadow:0 18px 34px rgba(4,43,76,.28);animation:tilePop 4.4s ease-in-out infinite}
+.combo-tiles div:nth-child(2){background:#8CC63F;color:#12324f;animation-delay:-1.1s}.combo-tiles div:nth-child(3){animation-delay:-2.2s}.combo-tiles div:nth-child(4){background:#dff1fd;animation-delay:-3.3s}
+.combo-tiles span{display:block;font-size:2rem;line-height:1}
+@keyframes tilePop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.035)}}
+.phone-art{width:176px;height:310px;border:11px solid #12324f;border-radius:38px;background:linear-gradient(165deg,#fff,#dff1fd 55%,#b9dd8d);box-shadow:0 30px 55px rgba(4,43,76,.38);display:grid;place-content:center;text-align:center;color:#105EA3;transform:rotate(7deg);animation:phoneFloat 5s ease-in-out infinite;position:relative;overflow:hidden}
+.phone-art:before{content:"";position:absolute;top:12px;left:50%;width:54px;height:7px;border-radius:99px;background:#12324f;transform:translateX(-50%)}
+.phone-art b{font-size:4.3rem;line-height:.9}.phone-art span{font-weight:1000;letter-spacing:.16em;color:#5d9b22}
+@keyframes phoneFloat{0%,100%{transform:translateY(0) rotate(7deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.carousel-btn{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#105EA3;font-size:1.65rem;font-weight:1000;cursor:pointer;box-shadow:0 10px 26px rgba(4,43,76,.28)}
+.carousel-btn:hover{background:#8CC63F;color:#12324f}.carousel-prev{left:16px}.carousel-next{right:16px}
+.carousel-dots{position:absolute;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:9px}
+.carousel-dots button{width:12px;height:12px;border:2px solid #fff;border-radius:99px;background:transparent;cursor:pointer;padding:0;transition:.3s}
+.carousel-dots button.on{width:36px;background:#8CC63F;border-color:#8CC63F}
+@media(max-width:780px){.promo-slide{grid-template-columns:1fr;min-height:560px;text-align:center;padding:42px 52px 58px}.promo-slide p{margin-inline:auto}.promo-visual{min-height:210px}.combo-tiles{grid-template-columns:repeat(2,118px)}.carousel-btn{width:42px;height:42px}.carousel-prev{left:8px}.carousel-next{right:8px}}
+@media(prefers-reduced-motion:reduce){.hero,.hero-fibers i,.hero-signal,.hero .eyebrow,.hero h1,.hero p,.hero .badges .badge,.mega-card,.mega-card:after,.promo-slide:before,.promo-slide:after,.speed-orb,.combo-tiles div,.phone-art{animation:none!important}.carousel-track{transition:none}}
+
 </style>
 </head>
 <body>
@@ -201,6 +257,28 @@ footer{background:#0b4d88;border-top:6px solid #8CC63F;color:#dceefa}footer h4{c
 <a class="btn" href="#planos">Escolher meu plano</a> <a class="btn ghost" href="#cobertura">Consultar cobertura</a>
 <div class="badges"><div class="badge">⚡ Instalação rápida</div><div class="badge">📶 Wi‑Fi 6</div><div class="badge">🎬 Apps em combo</div><div class="badge">💬 Suporte 24h</div></div>
 </div><aside class="mega-card"><div class="catname" style="color:#7dd3fc;font-weight:1000;letter-spacing:.18em">PLANO DESTAQUE</div><div class="speed">700</div><div class="unit">MEGA FIBRA</div><div class="plus">+ pacote de entretenimento à sua escolha</div><div class="app-chips"><span>🎬 Filmes</span><span>🎵 Música</span><span>🎮 Games</span><span>📚 Estudos</span></div><small>a partir de</small><div class="from">R$ 119,90<small>/mês</small></div><button class="btn" style="width:100%;margin-top:16px" onclick="choosePlan('700 Gamer — R$ 119,90/mês')">Quero esse</button></aside></div></div>
+
+<section class="banner-carousel" aria-label="Destaques CoinNET">
+ <div class="wrap"><div class="carousel-shell" id="promoCarousel">
+  <div class="carousel-track" id="promoTrack">
+   <article class="promo-slide">
+    <div class="promo-copy"><span class="promo-kicker">PLANOS FIBRA</span><h2>Velocidade de verdade: <strong>700 MEGA</strong></h2><p>Filmes, jogos, trabalho e estudos ao mesmo tempo, com Wi-Fi inteligente para a casa inteira.</p><a class="btn" href="#planos">Ver planos</a></div>
+    <div class="promo-visual" aria-hidden="true"><div class="speed-orb"><b>700</b><span>MEGA FIBRA</span></div></div>
+   </article>
+   <article class="promo-slide combo-slide">
+    <div class="promo-copy"><span class="promo-kicker">COMBOS</span><h2>Internet + diversão <strong>em um só plano</strong></h2><p>Escolha categorias de filmes, música, games e estudos para combinar com a sua família.</p><a class="btn" href="#combos">Montar meu combo</a></div>
+    <div class="promo-visual" aria-hidden="true"><div class="combo-tiles"><div><span>▶</span>Filmes</div><div><span>♪</span>Música</div><div><span>◆</span>Games</div><div><span>✦</span>Estudos</div></div></div>
+   </article>
+   <article class="promo-slide mobile-slide">
+    <div class="promo-copy"><span class="promo-kicker">COINNET MÓVEL</span><h2>Sua conexão também <strong>vai no bolso</strong></h2><p>Adicione dados móveis ao combo residencial e continue conectado dentro e fora de casa.</p><a class="btn" href="#movel">Conhecer o móvel</a></div>
+    <div class="promo-visual" aria-hidden="true"><div class="phone-art"><b>50</b><span>GB MÓVEL</span></div></div>
+   </article>
+  </div>
+  <button class="carousel-btn carousel-prev" type="button" aria-label="Banner anterior" onclick="movePromo(-1)">‹</button>
+  <button class="carousel-btn carousel-next" type="button" aria-label="Próximo banner" onclick="movePromo(1)">›</button>
+  <div class="carousel-dots" id="promoDots" aria-label="Escolher banner"></div>
+ </div></div>
+</section>
 <section id="planos"><div class="wrap">
   <h2>Escolha sua velocidade</h2>
   <p class="sub">Preço fixo por 12 meses, roteador Wi-Fi 6 em comodato e instalação grátis nos planos a partir de 500 Mega.</p>
@@ -469,6 +547,19 @@ function sendChat(){const i=document.getElementById('chatIn');const v=i.value.tr
  else if(/instala|contrat|assinar/.test(s))bot('É só preencher o formulário "Quero contratar" aqui na página. Chamamos no WhatsApp em até 1 hora útil para agendar.');
  else bot('Entendi! Um técnico humano assume daqui em instantes. Enquanto isso, posso ajudar com planos, cobertura, fatura ou internet lenta — é só pedir.');
 }
+
+/* carrossel de banners */
+let promoIndex=0,promoTimer;
+const promoTrack=document.getElementById('promoTrack'),promoDots=document.getElementById('promoDots');
+const promoTotal=promoTrack?promoTrack.children.length:0;
+function showPromo(n){if(!promoTrack)return;promoIndex=(n+promoTotal)%promoTotal;promoTrack.style.transform='translateX(-'+(promoIndex*100)+'%)';[...promoDots.children].forEach((d,i)=>d.classList.toggle('on',i===promoIndex))}
+function restartPromo(){clearInterval(promoTimer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)promoTimer=setInterval(()=>showPromo(promoIndex+1),5200)}
+function movePromo(step){showPromo(promoIndex+step);restartPromo()}
+if(promoTrack){for(let i=0;i<promoTotal;i++){const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Mostrar banner '+(i+1));d.onclick=()=>{showPromo(i);restartPromo()};promoDots.appendChild(d)}
+ const shell=document.getElementById('promoCarousel');shell.addEventListener('mouseenter',()=>clearInterval(promoTimer));shell.addEventListener('mouseleave',restartPromo);shell.addEventListener('focusin',()=>clearInterval(promoTimer));shell.addEventListener('focusout',restartPromo);
+ let touchX=null;shell.addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});shell.addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45)movePromo(dx<0?1:-1);touchX=null},{passive:true});
+ showPromo(0);restartPromo()}
+
 </script>
 </body>
 </html>
