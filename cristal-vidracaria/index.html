@@ -60,7 +60,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .badges span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:600}
 .hero-art{position:relative;z-index:2}
 .hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(165,243,252,.35);border-radius:24px;padding:14px;box-shadow:var(--shadow)}
-.hero-card svg{border-radius:16px;width:100%;height:auto}
+.hero-card img{border-radius:16px;width:100%;aspect-ratio:7/5;object-fit:cover}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-52px;position:relative;z-index:3}
 .stat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:22px;text-align:center}
 .stat b{font-size:1.7rem;color:var(--teal-d);display:block}
@@ -83,8 +83,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .filters button.active{background:var(--teal);border-color:var(--teal);color:#fff}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .work{border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
-.work svg{width:100%;height:auto;transition:transform .35s}
-.work:hover svg{transform:scale(1.05)}
+.work img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .35s}
+.work:hover img{transform:scale(1.05)}
+.credits{margin-top:22px;font-size:.82rem;color:var(--muted);text-align:center}
+.credits a{text-decoration:underline}
 .work figcaption{position:absolute;inset:auto 0 0 0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(4,32,42,.82));color:#fff}
 .work figcaption b{display:block}
 .work figcaption span{font-size:.85rem;color:var(--cyan)}
@@ -138,6 +140,7 @@ footer a:hover{color:var(--cyan)}
 .lightbox{display:none;position:fixed;inset:0;z-index:80;background:rgba(3,24,32,.9);place-items:center;padding:22px}
 .lightbox.open{display:grid}
 .lightbox figure{max-width:820px;width:100%;background:#fff;border-radius:20px;overflow:hidden}
+.lightbox img{width:100%;max-height:72vh;object-fit:cover}
 .lightbox figcaption{padding:18px 22px}
 .lightbox .close{position:absolute;top:18px;right:22px;background:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer}
 @media(max-width:960px){
@@ -197,33 +200,7 @@ footer a:hover{color:var(--cyan)}
         </div>
       </div>
       <div class="hero-art">
-        <div class="hero-card" role="img" aria-label="Ilustração de sacada envidraçada moderna">
-          <svg viewBox="0 0 560 400">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#e0f7fa"/></linearGradient>
-              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#a5f3fc" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity=".4"/></linearGradient>
-            </defs>
-            <rect width="560" height="400" fill="url(#sky)"/>
-            <circle cx="470" cy="70" r="34" fill="#fde68a"/>
-            <rect x="30" y="190" width="70" height="150" fill="#94b8c4"/><rect x="115" y="150" width="60" height="190" fill="#7ba7b5"/>
-            <rect x="400" y="170" width="64" height="170" fill="#94b8c4"/><rect x="478" y="215" width="54" height="125" fill="#7ba7b5"/>
-            <g fill="#eaf7f9" opacity=".85">
-              <rect x="42" y="205" width="14" height="18"/><rect x="66" y="205" width="14" height="18"/><rect x="42" y="238" width="14" height="18"/><rect x="66" y="238" width="14" height="18"/>
-              <rect x="128" y="168" width="13" height="17"/><rect x="150" y="168" width="13" height="17"/><rect x="128" y="200" width="13" height="17"/><rect x="150" y="200" width="13" height="17"/>
-              <rect x="413" y="188" width="13" height="17"/><rect x="436" y="188" width="13" height="17"/><rect x="413" y="220" width="13" height="17"/><rect x="436" y="220" width="13" height="17"/>
-            </g>
-            <rect y="338" width="560" height="62" fill="#5b7d89"/>
-            <g stroke="#0b3b49" stroke-width="7">
-              <rect x="70" y="70" width="420" height="272" fill="url(#glass)"/>
-              <line x1="175" y1="70" x2="175" y2="342"/><line x1="280" y1="70" x2="280" y2="342"/><line x1="385" y1="70" x2="385" y2="342"/>
-            </g>
-            <path d="M110 330 L250 90 L300 90 L165 330Z" fill="#fff" opacity=".28"/>
-            <path d="M330 330 L445 120 L472 120 L362 330Z" fill="#fff" opacity=".2"/>
-            <rect x="52" y="52" width="456" height="18" rx="6" fill="#0b3b49"/>
-            <rect x="52" y="340" width="456" height="14" rx="6" fill="#0b3b49"/>
-            <g><rect x="238" y="292" width="84" height="46" rx="8" fill="#0ea5b7"/><path d="M280 292c0-26-14-34-28-40 4 16 12 30 28 40Zm0 0c2-28 16-38 32-42-3 18-13 33-32 42Z" fill="#22b573"/></g>
-          </svg>
-        </div>
+        <div class="hero-card"><img src="fotos/box-transparente.jpg" alt="Banheiro moderno com box de vidro transparente"></div>
       </div>
     </div>
   </div>
@@ -254,17 +231,19 @@ footer a:hover{color:var(--cyan)}
     <div class="wrap">
       <div class="center">
         <span class="kicker">Galeria</span>
-        <h2>Trabalhos recentes</h2>
-        <p class="lead">Clique em uma imagem para ampliar. Ilustrações demonstrativas dos tipos de projeto que executamos.</p>
+        <h2>Projetos em vidro</h2>
+        <p class="lead">Fotos reais dos tipos de projeto que executamos: box, espelhos, sacadas, portas, janelas e fachadas. Clique para ampliar.</p>
       </div>
       <div class="filters" id="filters">
         <button class="active" data-f="todos">Todos</button>
         <button data-f="banheiro">Banheiros</button>
         <button data-f="sacada">Sacadas</button>
         <button data-f="espelhos">Espelhos</button>
+        <button data-f="portas-janelas">Portas e janelas</button>
         <button data-f="comercial">Comercial</button>
       </div>
       <div class="gallery" id="gallery"></div>
+      <p class="credits">Fotos reais de banco livre (Pexels), usadas como referência dos serviços. Créditos completos em <a href="fotos/CREDITOS.md">fotos/CREDITOS.md</a>.</p>
     </div>
   </section>
 
@@ -501,46 +480,18 @@ const SERVICES = [
   {id:"tampos",    icon:"✨", name:"Tampos e Prateleiras",   desc:"Tampos de mesa, prateleiras e divisórias em vidro temperado com bordas lapidadas e polidas.", price:380,  unit:"m²"}
 ];
 
-/* Ilustrações SVG da galeria (geradas no próprio site, sem imagens externas) */
-function scene(kind, c1, c2){
-  const glass = '<rect x="70" y="60" width="460" height="280" fill="url(#g'+kind+')" stroke="#0b3b49" stroke-width="8"/>' +
-    '<path d="M120 330 L260 80 L305 80 L175 330Z" fill="#fff" opacity=".30"/>';
-  const defs = '<defs><linearGradient id="g'+kind+'" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs>';
-  const extras = {
-    banheiro:'<rect x="110" y="95" width="14" height="70" rx="7" fill="#7ba7b5"/><circle cx="117" cy="92" r="17" fill="#94b8c4"/>' +
-      '<g stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"><line x1="100" y1="130" x2="92" y2="165"/><line x1="117" y1="132" x2="117" y2="170"/><line x1="134" y1="130" x2="142" y2="165"/></g>' +
-      '<line x1="300" y1="60" x2="300" y2="340" stroke="#0b3b49" stroke-width="7"/><rect x="272" y="185" width="10" height="64" rx="5" fill="#0b3b49"/>' +
-      '<rect x="400" y="250" width="92" height="90" rx="10" fill="#fff" opacity=".85"/><ellipse cx="446" cy="262" rx="34" ry="10" fill="#cfe9ee"/>',
-    sacada:'<circle cx="452" cy="105" r="30" fill="#fde68a"/>' +
-      '<rect x="95" y="205" width="58" height="135" fill="#94b8c4"/><rect x="430" y="185" width="62" height="155" fill="#7ba7b5"/>' +
-      '<line x1="185" y1="60" x2="185" y2="340" stroke="#0b3b49" stroke-width="7"/><line x1="300" y1="60" x2="300" y2="340" stroke="#0b3b49" stroke-width="7"/><line x1="415" y1="60" x2="415" y2="340" stroke="#0b3b49" stroke-width="7"/>' +
-      '<rect x="252" y="292" width="96" height="48" rx="8" fill="#0ea5b7"/><path d="M300 292c0-30-16-40-32-46 4 18 14 34 32 46Zm0 0c2-32 18-44 36-48-3 20-15 37-36 48Z" fill="#22b573"/>',
-    espelho:'<rect x="185" y="45" width="230" height="310" rx="115" fill="url(#g'+kind+')" stroke="#c9a24b" stroke-width="10"/>' +
-      '<path d="M245 335 L340 80 L375 80 L285 335Z" fill="#fff" opacity=".4"/>' +
-      '<rect x="120" y="330" width="360" height="16" rx="8" fill="#8a6d3b"/>' +
-      '<circle cx="150" cy="308" r="20" fill="#f5a623"/><rect x="440" y="282" width="16" height="48" rx="6" fill="#0ea5b7"/>',
-    comercial:'<rect x="70" y="60" width="460" height="58" fill="#0b3b49"/>' +
-      '<text x="300" y="99" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="30" font-weight="800" fill="#a5f3fc">SUA LOJA</text>' +
-      '<line x1="225" y1="118" x2="225" y2="340" stroke="#0b3b49" stroke-width="7"/><line x1="375" y1="118" x2="375" y2="340" stroke="#0b3b49" stroke-width="7"/>' +
-      '<rect x="262" y="210" width="76" height="130" fill="none" stroke="#0b3b49" stroke-width="6"/><rect x="322" y="262" width="8" height="42" rx="4" fill="#0b3b49"/>' +
-      '<rect x="105" y="255" width="88" height="62" rx="8" fill="#fff" opacity=".8"/><rect x="408" y="255" width="88" height="62" rx="8" fill="#fff" opacity=".8"/>'
-  };
-  return '<svg viewBox="0 0 600 400" role="img">' + defs +
-    '<rect width="600" height="400" fill="#eaf7f9"/><rect y="340" width="600" height="60" fill="#c8dde3"/>' +
-    glass + (extras[kind] || "") + '</svg>';
-}
-
+/* Fotos reais livres (Pexels) — créditos em fotos/CREDITOS.md */
 const WORKS = [
-  {cat:"banheiro", kind:"banheiro", c1:"#bae6fd", c2:"#e0f7fa", title:"Box de correr temperado 8mm", sub:"Banheiro suíte · ferragens inox"},
-  {cat:"sacada",   kind:"sacada",   c1:"#7dd3fc", c2:"#e0f7fa", title:"Fechamento de sacada retrátil", sub:"Apartamento · vidro incolor 10mm"},
-  {cat:"espelhos", kind:"espelho",  c1:"#e0f2fe", c2:"#f8fafc", title:"Espelho orgânico com moldura", sub:"Sala de estar · lapidado"},
-  {cat:"comercial",kind:"comercial",c1:"#a5f3fc", c2:"#ecfeff", title:"Fachada de loja em vidro", sub:"Comércio · temperado 10mm"},
-  {cat:"banheiro", kind:"banheiro", c1:"#a7f3d0", c2:"#ecfdf5", title:"Box fixo + porta de abrir", sub:"Banheiro social · vidro verde"},
-  {cat:"sacada",   kind:"sacada",   c1:"#fde68a", c2:"#fef9c3", title:"Sacada gourmet envidraçada", sub:"Cobertura · sistema deslizante"},
-  {cat:"espelhos", kind:"espelho",  c1:"#ddd6fe", c2:"#f5f3ff", title:"Espelho de parede inteira", sub:"Academia · painéis sob medida"},
-  {cat:"comercial",kind:"comercial",c1:"#bae6fd", c2:"#f0f9ff", title:"Vitrine com porta pivotante", sub:"Escritório · vidro laminado"},
-  {cat:"banheiro", kind:"banheiro", c1:"#fbcfe8", c2:"#fdf2f8", title:"Box até o teto", sub:"Banheiro master · preto fosco"}
+  {cat:"banheiro", img:"fotos/box-vidro.jpg", title:"Box de vidro temperado", sub:"Banheiro · box com espelho redondo", credit:"Foto: Max Vakhtbovych / Pexels"},
+  {cat:"sacada", img:"fotos/sacada-vidro.jpg", title:"Sacadas com guarda-corpo de vidro", sub:"Prédio residencial · vidro incolor", credit:"Foto: Vlad Chețan / Pexels"},
+  {cat:"espelhos", img:"fotos/espelho-banheiro.jpg", title:"Espelho grande sob medida", sub:"Banheiro · bancada dupla", credit:"Foto: Curtis Adams / Pexels"},
+  {cat:"comercial", img:"fotos/fachada-vidro.jpg", title:"Fachada envidraçada", sub:"Edifício · janelas de vidro espelhado", credit:"Foto: Ryutaro Tsukata / Pexels"},
+  {cat:"banheiro", img:"fotos/box-transparente.jpg", title:"Box transparente até o teto", sub:"Banheiro moderno · vidro incolor", credit:"Foto: Max Vakhtbovych / Pexels"},
+  {cat:"sacada", img:"fotos/sacada-predio.jpg", title:"Fechamento de sacadas", sub:"Apartamentos · esquadrias e vidro", credit:"Foto: Francesco Ungaro / Pexels"},
+  {cat:"espelhos", img:"fotos/espelho-moderno.jpg", title:"Espelho redondo com box ao fundo", sub:"Banheiro · acabamento moderno", credit:"Foto: Max Vakhtbovych / Pexels"},
+  {cat:"portas-janelas", img:"fotos/porta-vidro.jpg", title:"Portas e divisórias de vidro", sub:"Ambiente interno · vidro quadriculado", credit:"Foto: Max Vakhtbovych / Pexels"},
+  {cat:"portas-janelas", img:"fotos/janela-vidro.jpg", title:"Janelas amplas de vidro", sub:"Sala com vista · luz natural", credit:"Foto: Maria Orlova / Pexels"},
+  {cat:"comercial", img:"fotos/guarda-corpo.jpg", title:"Guarda-corpo de vidro", sub:"Corredor · vidro com corrimão", credit:"Foto: Alef Morais / Pexels"}
 ];
 
 /* ===== Render: serviços ===== */
@@ -555,7 +506,7 @@ document.getElementById("services").innerHTML = SERVICES.map(s =>
 const gallery = document.getElementById("gallery");
 gallery.innerHTML = WORKS.map((w,i) =>
   '<figure class="work" data-cat="'+w.cat+'" data-i="'+i+'" tabindex="0" role="button" aria-label="Ampliar: '+w.title+'">' +
-  scene(w.kind,w.c1,w.c2) +
+  '<img src="'+w.img+'" alt="'+w.title+'" loading="lazy">' +
   '<figcaption><b>'+w.title+'</b><span>'+w.sub+'</span></figcaption></figure>'
 ).join("");
 
@@ -569,9 +520,9 @@ document.getElementById("filters").addEventListener("click", e => {
 const lb = document.getElementById("lightbox");
 function openLb(i){
   const w = WORKS[i];
-  document.getElementById("lbArt").innerHTML = scene(w.kind,w.c1,w.c2);
+  document.getElementById("lbArt").innerHTML = '<img src="'+w.img+'" alt="'+w.title+'">';
   document.getElementById("lbTitle").textContent = w.title;
-  document.getElementById("lbSub").textContent = w.sub;
+  document.getElementById("lbSub").textContent = w.sub + " · " + w.credit;
   lb.classList.add("open");
 }
 gallery.addEventListener("click", e => { const w = e.target.closest(".work"); if(w) openLb(+w.dataset.i); });
